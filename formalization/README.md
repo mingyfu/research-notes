@@ -9,6 +9,15 @@ lake exe cache get
 lake build
 ```
 
+## Shared foundations
+
+- `ResearchNotes.Pricing`: posterior-free posted-price revenue and its supremum
+  on a bounded price interval, with a bound from horizontal and vertical shifts
+  in the demand curve. There is no assumption of a best response attaining this supremum.
+- `ResearchNotes.ProbabilityPricing`: weak and strict acceptance tails on a
+  probability space, equality of the two supremal revenues, and a Lipschitz bound
+  when coupled valuations differ almost surely by at most a given tolerance.
+
 ## Verified scope
 
 | Paper | Manuscript location | Lean coverage |

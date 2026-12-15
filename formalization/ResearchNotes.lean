@@ -1,2 +1,4 @@
+import ResearchNotes.Pricing
+import ResearchNotes.ProbabilityPricing
 import ResearchNotes.CountervailingPower
 import ResearchNotes.DistributivePower
