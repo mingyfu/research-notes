@@ -1,17 +1,17 @@
 """Frontier with both sides informed in Figure 3(b) (Example 1, Q, V ~ U[1,3]).
 
 For each ceiling s on secure seller profit in [27, 48] (units of 1/24), the
-script maximizes output W over matchings with K <= s. Each matching is
+script maximizes total surplus W over matchings with K <= s. Each matching is
 discretized as conditional survival functions of V given Q on an n-point grid,
 and the problem is a linear program (SciPy/HiGHS). It solves n = 48 and n = 96,
 Richardson-extrapolates (2 W_96 - W_48), and substitutes the exact endpoints
-W = 99.80 at s = 27 (Supplement S4) and W = 104 at s = 48 (equal ranks).
+W = 99.80 at s = 27 (Extension E3) and W = 104 at s = 48 (PAM).
 The buyer frontier is b = W(s) - s, from 72.80 at s = 27 to 56 at s = 48.
 
 It also prints the envelope values Val_alpha = max_s [W(s) - alpha s] for the
 thin lines b + (1 - alpha) s = Val_alpha drawn in Figure 3(b).
 
-Output: frontier.csv next to this script. Run:  python frontier.py  (~40 s)
+Output: frontier.csv next to this script. Run from code/:  python frontier.py  (~40 s)
 """
 from pathlib import Path
 import numpy as np

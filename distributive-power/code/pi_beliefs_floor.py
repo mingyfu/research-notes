@@ -1,7 +1,7 @@
-"""Remark after Theorem 1: brands receive "at most about 61 units rather than 80"
-when the buyer's beliefs may not depend on the price.
+"""Remark 3: with beliefs that do not depend on the price, brands receive at most
+61.4 units rather than 80.
 
-Example 1 at equal ranks: Z = V^2 with V ~ U[1, 3], units of 1/24 (E Z = 104,
+Example 1 at PAM: Z = V^2 with V ~ U[1, 3], units of 1/24 (E Z = 104,
 ess inf Z = 24). With price-independent beliefs the seller's floor is the least
 monopoly revenue over laws of the buyer's posterior mean, i.e. over
 mean-preserving contractions of the law of Z. The minimiser is a truncated
@@ -9,7 +9,7 @@ equal-revenue law on [r, b] with an atom at b and mean E Z (Roesler and Szentes,
 2017). The script finds the smallest r for which that law is a mean-preserving
 contraction of Z (stop-loss order) and prints the largest buyer payoff E Z - r.
 
-Run:  python pi_beliefs_floor.py      (NumPy only, a few seconds)
+Run from code/:  python pi_beliefs_floor.py      (NumPy only, a few seconds)
 """
 import numpy as np
 
@@ -41,6 +41,6 @@ def feasible(r):
 r = bisect(feasible, z[0], m)
 buyer = 24 * (m - r)
 print(f"E Z = {24*m:.2f}, seller floor = {24*r:.2f}, largest buyer payoff = {buyer:.2f} "
-      f"(paper: about 61; guarantee without the restriction: {24*(m - z[0]):.0f})")
-assert abs(buyer - 61) < 0.5 and abs(24 * (m - z[0]) - 80) < 0.05
+      f"(paper: 61.4; without the restriction: {24*(m - z[0]):.0f})")
+assert abs(buyer - 61.4) < 0.05 and abs(24 * (m - z[0]) - 80) < 0.05
 print("Matches the paper.")
