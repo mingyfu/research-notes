@@ -20,19 +20,22 @@ lake build
 - `ResearchNotes.FiniteChoice` and `ResearchNotes.ConditionalChoice`: a
   measurable maximizer among finitely many scores, and the identity equating
   its expected conditional score with the expected realized reward.
+- `ResearchNotes.PosteriorMeans`: conditional means preserve the unconditional
+  mean and contract all integrated stop-loss payoffs, for integrable real values.
+  The converse implementability of a contracted law is not asserted.
 
 ## Verified scope
 
 | Paper | Manuscript location | Lean coverage |
 | --- | --- | --- |
-| Countervailing Power through Task Assignment and Information Design | Section 3.1, pricing calculation before Lemma 1 | For the specified capped equal-revenue tail, including purchase at the cap, revenue is bounded above by the floor and is constant on the floor-to-cap interval. The floor price clears the market. |
+| Countervailing Power through Task Assignment and Information Design | Section 3.1, pricing calculation before Lemma 1 | For the specified capped equal-revenue tail, including purchase at the cap, revenue is bounded above by the floor and is constant on the floor-to-cap interval. The floor price clears the market. Posterior mean preservation, the stop-loss inequalities and the one-service posted-price surplus bound are also checked. |
 | The Distributive Power of Platforms | Lemma 1, Appendix C.1 | `ResearchNotes.SecureProfit` proves the quantitative secure-profit bound and its exact-equilibrium limit on an arbitrary probability space for a **fixed seller information set**, taking buyer/seller deviation inequalities as hypotheses. `ResearchNotes.SecureGrid` combines different seller information sets for a finite quote grid under an explicit ex ante safe-deviation hypothesis. It does not yet derive that hypothesis from the full equilibrium definition or pass to unrestricted prices or matching limits. |
 
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. The capped-tail pricing sublemma is checked; single-service posterior feasibility/optimality, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, necessity of posterior stop-loss contraction, and single-service welfare accounting are checked; sufficient posterior implementability, single-service optimality, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
 | Distributive Power | Theorem 1, no private information | Local seller lower bound available; the signal construction and fixed/limiting matching arguments remain. |
 | Distributive Power | Theorem 2, informed sellers | Uniform secure-deviation step available; seller imitation, achievability and equilibrium robustness remain. |
 | Distributive Power | Theorem 3, informed buyers | Unconditional pricing supremum and local deviation bound available; fixed-matching and free-matching achievability remain. |

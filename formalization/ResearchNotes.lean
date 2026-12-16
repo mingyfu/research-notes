@@ -6,3 +6,5 @@ import ResearchNotes.SecureProfit
 import ResearchNotes.FiniteChoice
 import ResearchNotes.ConditionalChoice
 import ResearchNotes.SecureGrid
+import ResearchNotes.PosteriorMeans
+import ResearchNotes.SingleService
