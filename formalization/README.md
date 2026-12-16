@@ -31,11 +31,16 @@ lake build
 | Countervailing Power through Task Assignment and Information Design | Section 3.1, pricing calculation before Lemma 1 | For the specified capped equal-revenue tail, including purchase at the cap, revenue is bounded above by the floor and is constant on the floor-to-cap interval. The floor price clears the market. Posterior mean preservation, the stop-loss inequalities and the one-service posted-price surplus bound are also checked. |
 | The Distributive Power of Platforms | Lemma 1, Appendix C.1 | `ResearchNotes.SecureProfit` proves the quantitative secure-profit bound and its exact-equilibrium limit on an arbitrary probability space for a **fixed seller information set**, taking buyer/seller deviation inequalities as hypotheses. `ResearchNotes.SecureGrid` combines different seller information sets for a finite quote grid under an explicit ex ante safe-deviation hypothesis. It does not yet derive that hypothesis from the full equilibrium definition or pass to unrestricted prices or matching limits. |
 
+`ResearchNotes.RevenueFloor` verifies the necessary direction of Lemma 1(ii):
+every posterior for a nonnegative service yields a posted-price revenue
+supremum satisfying the prior's truncated-mean constraints. This uses the
+integral form of the tail area, not its closed-form logarithmic evaluation.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, necessity of posterior stop-loss contraction, and single-service welfare accounting are checked; sufficient posterior implementability, single-service optimality, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, necessary revenue-floor inequalities, and single-service welfare accounting are checked; sufficient posterior implementability, single-service optimality, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
 | Distributive Power | Theorem 1, no private information | Local seller lower bound available; the signal construction and fixed/limiting matching arguments remain. |
 | Distributive Power | Theorem 2, informed sellers | Uniform secure-deviation step available; seller imitation, achievability and equilibrium robustness remain. |
 | Distributive Power | Theorem 3, informed buyers | Unconditional pricing supremum and local deviation bound available; fixed-matching and free-matching achievability remain. |
