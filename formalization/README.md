@@ -17,13 +17,16 @@ lake build
 - `ResearchNotes.ProbabilityPricing`: weak and strict acceptance tails on a
   probability space, equality of the two supremal revenues, and a Lipschitz bound
   when coupled valuations differ almost surely by at most a given tolerance.
+- `ResearchNotes.FiniteChoice` and `ResearchNotes.ConditionalChoice`: a
+  measurable maximizer among finitely many scores, and the identity equating
+  its expected conditional score with the expected realized reward.
 
 ## Verified scope
 
 | Paper | Manuscript location | Lean coverage |
 | --- | --- | --- |
 | Countervailing Power through Task Assignment and Information Design | Section 3.1, pricing calculation before Lemma 1 | For the specified capped equal-revenue tail, including purchase at the cap, revenue is bounded above by the floor and is constant on the floor-to-cap interval. The floor price clears the market. |
-| The Distributive Power of Platforms | Lemma 1, Appendix C.1 | `ResearchNotes.SecureProfit` proves the quantitative secure-profit bound and its exact-equilibrium limit on an arbitrary probability space for a **fixed seller information set**, taking buyer/seller deviation inequalities as hypotheses. The first-batch finite weighted proof is still available. |
+| The Distributive Power of Platforms | Lemma 1, Appendix C.1 | `ResearchNotes.SecureProfit` proves the quantitative secure-profit bound and its exact-equilibrium limit on an arbitrary probability space for a **fixed seller information set**, taking buyer/seller deviation inequalities as hypotheses. `ResearchNotes.SecureGrid` combines different seller information sets for a finite quote grid under an explicit ex ante safe-deviation hypothesis. It does not yet derive that hypothesis from the full equilibrium definition or pass to unrestricted prices or matching limits. |
 
 ## Main-result coverage
 
@@ -33,7 +36,7 @@ lake build
 | Distributive Power | Theorem 1, no private information | Local seller lower bound available; the signal construction and fixed/limiting matching arguments remain. |
 | Distributive Power | Theorem 2, informed sellers | Uniform secure-deviation step available; seller imitation, achievability and equilibrium robustness remain. |
 | Distributive Power | Theorem 3, informed buyers | Unconditional pricing supremum and local deviation bound available; fixed-matching and free-matching achievability remain. |
-| Distributive Power | Theorem 4, both sides informed | Local bound only; conditional choice across seller information sets, weak-limit passage and achievability remain. |
+| Distributive Power | Theorem 4, both sides informed | Conditional choice across seller information sets is checked for finite quote grids; unrestricted prices, weak-limit passage and achievability remain. |
 | Distributive Power | Theorem 5, welfare cost of favoring buyers | Not yet formalized; depends on the attainable-region result and optimizing over matchings. |
 | Distributive Power | Theorem 6, communication requirements | Not yet formalized; signal sufficiency and message-count lower bounds remain. |
 

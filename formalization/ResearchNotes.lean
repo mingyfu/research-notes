@@ -3,3 +3,6 @@ import ResearchNotes.ProbabilityPricing
 import ResearchNotes.CountervailingPower
 import ResearchNotes.DistributivePower
 import ResearchNotes.SecureProfit
+import ResearchNotes.FiniteChoice
+import ResearchNotes.ConditionalChoice
+import ResearchNotes.SecureGrid
