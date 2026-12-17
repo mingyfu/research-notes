@@ -9,3 +9,4 @@ import ResearchNotes.SecureGrid
 import ResearchNotes.PosteriorMeans
 import ResearchNotes.SingleService
 import ResearchNotes.RevenueFloor
+import ResearchNotes.CappedLaw
