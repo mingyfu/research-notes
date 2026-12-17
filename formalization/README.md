@@ -46,11 +46,18 @@ truncated-mean comparison against the prior is equivalent to the paper's
 floor constraints. This does not yet construct a joint law or information
 policy implementing that marginal distribution for a given prior.
 
+`ResearchNotes.FloorMinimum` proves a least feasible revenue floor exists.
+For a bounded nonnegative prior of positive mean, the constructed capped
+law attains that floor, stays within the prior's value cap, and meets every
+truncated-mean comparison. The floor also lower-bounds posted-price revenue
+for every nonnegative stop-loss contraction on the prior's probability space.
+The law-level result does not yet implement the law by a signal.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the capped marginal law, and single-service welfare accounting are checked; existence of the minimizing floor, posterior implementability, single-service menu optimality, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, single-service menu optimality, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
 | Distributive Power | Theorem 1, no private information | Local seller lower bound available; the signal construction and fixed/limiting matching arguments remain. |
 | Distributive Power | Theorem 2, informed sellers | Uniform secure-deviation step available; seller imitation, achievability and equilibrium robustness remain. |
 | Distributive Power | Theorem 3, informed buyers | Unconditional pricing supremum and local deviation bound available; fixed-matching and free-matching achievability remain. |

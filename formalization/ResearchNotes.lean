@@ -10,3 +10,4 @@ import ResearchNotes.PosteriorMeans
 import ResearchNotes.SingleService
 import ResearchNotes.RevenueFloor
 import ResearchNotes.CappedLaw
+import ResearchNotes.FloorMinimum
