@@ -76,6 +76,15 @@ envelope derivative. The almost-everywhere equality conclusion of (ii),
 the bundle statement (iii), and implementability of these rank curves by
 a signal are not asserted by this module.
 
+`ResearchNotes.FiniteMartingale` constructs a finite joint distribution
+from convex-order comparisons (indeed finite maxima of affine tests suffice).
+It verifies both marginals, the martingale row moments, and a normalized
+finite signal kernel conditional on the prior state, including states
+with zero mass. This uses separation of the compact convex image of the
+finite simplex. Deriving the convex-order hypothesis directly from the
+truncated-mean constraints, extending to general bounded distributions, and
+implementing the general signal on the relevant task space are separate steps.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
