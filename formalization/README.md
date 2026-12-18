@@ -53,11 +53,20 @@ truncated-mean comparison. The floor also lower-bounds posted-price revenue
 for every nonnegative stop-loss contraction on the prior's probability space.
 The law-level result does not yet implement the law by a signal.
 
+`ResearchNotes.MenuPricing` proves that for a single nonnegative service,
+any weakly IC menu on the whole bounded type interval, with a nonnegative
+utility at type zero and integrable payments, earns no more than the
+posted-price supremum. A finite grid bounds each menu payment by a mixture
+of weak-acceptance posted prices plus the mesh width. The capped law
+therefore admits an optimal floor-price offer that serves everyone.
+The separate extension of menus defined only on the realized support
+and posterior signal implementation are not yet included.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, single-service menu optimality, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, support-only menu extension, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
 | Distributive Power | Theorem 1, no private information | Local seller lower bound available; the signal construction and fixed/limiting matching arguments remain. |
 | Distributive Power | Theorem 2, informed sellers | Uniform secure-deviation step available; seller imitation, achievability and equilibrium robustness remain. |
 | Distributive Power | Theorem 3, informed buyers | Unconditional pricing supremum and local deviation bound available; fixed-matching and free-matching achievability remain. |
