@@ -72,9 +72,12 @@ interval as hypotheses, and bounds expected payments plus an explicit
 allocation deficit by the separate-price benchmark minus endpoint utility.
 It also checks the per-service weak-acceptance calculation attaining that
 benchmark. The proof integrates a finite secant bound and does not use an
-envelope derivative. The almost-everywhere equality conclusion of (ii),
-the bundle statement (iii), and implementability of these rank curves by
-a signal are not asserted by this module.
+envelope derivative. Equality in the benchmark implies zero endpoint
+utility and zero allocation deficits almost everywhere: positive shift
+forces full service in the positive bloc and a strictly negative continuation
+forces no service there (ii). The unshifted full-bloc bundle serves all ranks
+and earns the benchmark (iii). Implementing the rank curves by a signal
+is not asserted by this module.
 
 `ResearchNotes.FiniteMartingale` constructs a finite joint distribution
 from convex-order comparisons (indeed finite maxima of affine tests suffice).
@@ -89,7 +92,7 @@ implementing the general signal on the relevant task space are separate steps.
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, support-only menu extension, the comonotone simultaneous signal construction, the almost-everywhere allocation conclusion for optimal menus (building on the checked deficit bound), and the optimization over sortings remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, support-only menu extension, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
 | Distributive Power | Theorem 1, no private information | Local seller lower bound available; the signal construction and fixed/limiting matching arguments remain. |
 | Distributive Power | Theorem 2, informed sellers | Uniform secure-deviation step available; seller imitation, achievability and equilibrium robustness remain. |
 | Distributive Power | Theorem 3, informed buyers | Unconditional pricing supremum and local deviation bound available; fixed-matching and free-matching achievability remain. |

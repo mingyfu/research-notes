@@ -263,6 +263,107 @@ theorem bloc_posted_payment {A cap r K S n : ℝ} (hA : A ∈ Icc (0:ℝ) 1)
   ring
 
 
+/-- Every revenue-maximizing rank menu exhausts the positive and strictly
+negative allocation constraints almost everywhere (Lemma A.2(ii)). -/
+theorem commonRank_bloc_rigidity {ι : Type*} [Fintype ι]
+    {A cap T K S n : ι → ℝ} {q : ι → ℝ → ℝ} {u : ℝ → ℝ}
+    (hA : ∀ i, A i ∈ Icc (0:ℝ) 1)
+    (hc : ∀ i, 0 ≤ cap i) (ht : ∀ i, T i ∈ Icc 0 (cap i * A i))
+    (hk : ∀ i, 0 ≤ K i) (hs : ∀ i, 0 ≤ S i) (hn : ∀ i, n i ≤ 0)
+    (hq : ∀ i b, b ∈ Icc 0 1 → q i b ∈ Icc 0 1)
+    (hic : ∀ a ∈ Icc 0 1, ∀ b ∈ Icc 0 1,
+      u b + ∑ i, q i b *
+        (blocValue (A i) (cap i) (T i) (K i) (S i) (n i) a -
+          blocValue (A i) (cap i) (T i) (K i) (S i) (n i) b) ≤ u a)
+    (hir : 0 ≤ u 1)
+    (hp : IntervalIntegrable (fun b => (∑ i, q i b *
+        blocValue (A i) (cap i) (T i) (K i) (S i) (n i) b) - u b) volume 0 1)
+    (hd : ∀ i, IntervalIntegrable (fun b =>
+      blocDeficit (A i) (S i) (n i) (q i b) b) volume 0 1)
+    (hopt : (∑ i, (K i * T i + S i * A i)) ≤
+      ∫ b in (0:ℝ)..1, (∑ i, q i b *
+        blocValue (A i) (cap i) (T i) (K i) (S i) (n i) b) - u b) :
+    u 1 = 0 ∧ ∀ᵐ b ∂(volume.restrict (Ioc (0:ℝ) 1)), ∀ i,
+      (0 < S i → b ≤ A i → q i b = 1) ∧
+      (n i < 0 → A i < b → q i b = 0) := by
+  let d := fun i b => blocDeficit (A i) (S i) (n i) (q i b) b
+  let D := fun b => ∑ i, d i b
+  have hD : IntervalIntegrable D volume 0 1 := by
+    have he : D = ∑ i, d i := by
+      funext b
+      simp only [D, Finset.sum_apply]
+    rw [he]
+    exact
+      (IntervalIntegrable.sum Finset.univ (f := d) (fun i _ => hd i))
+  have hnn : ∀ b ∈ Icc (0:ℝ) 1, ∀ i, 0 ≤ d i b := by
+    intro b hb i
+    dsimp [d, blocDeficit]
+    split
+    · exact mul_nonneg (hs i) (sub_nonneg.mpr (hq i b hb).2)
+    · exact mul_nonneg (neg_nonneg.mpr (hn i)) (hq i b hb).1
+  have hbound := commonRank_bloc_bound hA hc ht hk hs hn hq hic (hp.add hD)
+  change (∫ b in (0:ℝ)..1, ((∑ i, q i b *
+    blocValue (A i) (cap i) (T i) (K i) (S i) (n i) b) - u b) + D b) ≤ _ at hbound
+  rw [intervalIntegral.integral_add hp hD] at hbound
+  have hdint : 0 ≤ ∫ b in (0:ℝ)..1, D b :=
+    intervalIntegral.integral_nonneg (by norm_num) (fun b hb =>
+      Finset.sum_nonneg fun i _ => hnn b hb i)
+  have hzero : (∫ b in (0:ℝ)..1, D b) = 0 := by linarith
+  refine ⟨by linarith, ?_⟩
+  have hsupport : ∀ᵐ b ∂(volume.restrict (Ioc (0:ℝ) 1)), b ∈ Ioc (0:ℝ) 1 :=
+    ae_restrict_mem measurableSet_Ioc
+  have hDae : 0 ≤ᵐ[volume.restrict (Ioc (0:ℝ) 1)] D := by
+    filter_upwards [hsupport] with b hb
+    exact Finset.sum_nonneg fun i _ => hnn b ⟨hb.1.le, hb.2⟩ i
+  have hDz := (integral_eq_zero_iff_of_nonneg_ae hDae hD.1).mp
+    (by simpa only [intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1)] using hzero)
+  filter_upwards [hDz, hsupport] with b hbz hb i
+  have hb0 : D b = 0 := hbz
+  have hdi : d i b = 0 := le_antisymm
+    ((Finset.single_le_sum (fun j _ => hnn b ⟨hb.1.le, hb.2⟩ j)
+      (Finset.mem_univ i)).trans (le_of_eq hb0)) (hnn b ⟨hb.1.le, hb.2⟩ i)
+  constructor
+  · intro hsi hbi
+    have he : S i * (1 - q i b) = 0 := by simpa [d, blocDeficit, hbi] using hdi
+    rcases mul_eq_zero.mp he with he | he
+    · exact (hsi.ne' he).elim
+    · linarith
+  · intro hni hbi
+    have he : -n i * q i b = 0 := by simpa [d, blocDeficit, not_le.mpr hbi] using hdi
+    rcases mul_eq_zero.mp he with he | he
+    · linarith
+    · exact he
+
+/-- The unshifted full-bloc bundle achieves the sum of the floors, with weak
+acceptance at every rank, even when some floor price is zero (Lemma A.2(iii)). -/
+theorem commonRank_full_bundle_payment {ι : Type*} [Fintype ι]
+    {cap r n : ι → ℝ} (hr : ∀ i, 0 ≤ r i) (hrc : ∀ i, r i ≤ cap i) :
+    (∀ h ∈ Icc (0:ℝ) 1, (∑ i, r i) ≤
+      ∑ i, blocValue 1 (cap i) (r i) 1 0 (n i) h) ∧
+    (∫ h in (0:ℝ)..1, if (∑ i, r i) ≤
+      (∑ i, blocValue 1 (cap i) (r i) 1 0 (n i) h)
+      then ∑ i, r i else 0) = ∑ i, r i := by
+  have hwin : ∀ h ∈ Icc (0:ℝ) 1, (∑ i, r i) ≤
+      ∑ i, blocValue 1 (cap i) (r i) 1 0 (n i) h := by
+    intro h hh
+    apply Finset.sum_le_sum
+    intro i _
+    simp only [blocValue, if_pos hh.2, one_mul, add_zero]
+    split
+    · exact hrc i
+    · rename_i hz
+      exact le_min (hrc i) ((le_div_iff₀ (lt_of_not_ge hz)).2
+        (by simpa using mul_le_mul_of_nonneg_left hh.2 (hr i)))
+  refine ⟨hwin, ?_⟩
+  calc
+    _ = ∫ _h in (0:ℝ)..1, ∑ i, r i := by
+      apply intervalIntegral.integral_congr
+      intro h hh
+      rw [uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)] at hh
+      simp only [if_pos (hwin h hh)]
+    _ = _ := by simp
+
+
 end
 
 end ResearchNotes.CountervailingPower
