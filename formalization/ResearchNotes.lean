@@ -14,3 +14,4 @@ import ResearchNotes.FloorMinimum
 import ResearchNotes.MenuPricing
 import ResearchNotes.CommonRank
 import ResearchNotes.FiniteMartingale
+import ResearchNotes.DistributiveRegions

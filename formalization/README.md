@@ -1,11 +1,12 @@
 # Lean formalization of Research Notes
 
-The source is the pair of public PDFs at repository commit
+The launch snapshot was the pair of public PDFs at repository commit
 [`83cd82b`](https://github.com/mingyfu/research-notes/tree/83cd82b956ce52010bec4e3bc6d843304ad5fd33).
-A newer Distributive Power PDF was published on main at [`0a85b6b`](https://github.com/mingyfu/research-notes/commit/0a85b6b030008a95239b73f04bf4a4c4e72d0363). The Distributive Power coverage below is still for the earlier snapshot; that paper is paused while Countervailing Power is prioritized.
-
-The common-rank result below was checked against Lemma A.2 in the newer
-Countervailing Power PDF at the same `0a85b6b` commit (PDF blob `31ec364`).
+Distributive Power now follows the [revised paper on main at `0a85b6b`](https://github.com/mingyfu/research-notes/blob/0a85b6b030008a95239b73f04bf4a4c4e72d0363/distributive-power/distributive-power-of-platforms.pdf)
+(PDF blob `da4b8ba064f79612d01bf6daae959c3c4bf23e85`). The main result numbers
+now distinguish instruments, not information settings. The common-rank
+result was checked against Lemma A.2 in the Countervailing Power PDF at the
+same `0a85b6b` commit (PDF blob `31ec364`).
 
 The project pins Lean and Mathlib to v4.28.1. From this directory:
 
@@ -34,7 +35,7 @@ lake build
 | Paper | Manuscript location | Lean coverage |
 | --- | --- | --- |
 | Countervailing Power through Task Assignment and Information Design | Section 3.1, pricing calculation before Lemma 1 | For the specified capped equal-revenue tail, including purchase at the cap, revenue is bounded above by the floor and is constant on the floor-to-cap interval. The floor price clears the market. Posterior mean preservation, the stop-loss inequalities and the one-service posted-price surplus bound are also checked. |
-| The Distributive Power of Platforms | Lemma 1, Appendix C.1 | `ResearchNotes.SecureProfit` proves the quantitative secure-profit bound and its exact-equilibrium limit on an arbitrary probability space for a **fixed seller information set**, taking buyer/seller deviation inequalities as hypotheses. `ResearchNotes.SecureGrid` combines different seller information sets for a finite quote grid under an explicit ex ante safe-deviation hypothesis. It does not yet derive that hypothesis from the full equilibrium definition or pass to unrestricted prices or matching limits. |
+| The Distributive Power of Platforms | Lemma 1, Appendix B.1 | `ResearchNotes.SecureProfit` proves the quantitative secure-profit bound and its exact-equilibrium limit on an arbitrary probability space for a **fixed seller information set**, taking buyer/seller deviation inequalities as hypotheses. `ResearchNotes.SecureGrid` combines different seller information sets for a finite quote grid under an explicit ex ante safe-deviation hypothesis. It does not yet derive that hypothesis from the full equilibrium definition or pass to unrestricted prices or matching limits. |
 
 `ResearchNotes.RevenueFloor` verifies the necessary direction of Lemma 1(ii):
 every posterior for a nonnegative service yields a posted-price revenue
@@ -93,11 +94,21 @@ implementing the general signal on the relevant task space are separate steps.
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
 | Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, support-only menu extension, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
-| Distributive Power | Theorem 1, no private information | Local seller lower bound available; the signal construction and fixed/limiting matching arguments remain. |
-| Distributive Power | Theorem 2, informed sellers | Uniform secure-deviation step available; seller imitation, achievability and equilibrium robustness remain. |
-| Distributive Power | Theorem 3, informed buyers | Unconditional pricing supremum and local deviation bound available; fixed-matching and free-matching achievability remain. |
-| Distributive Power | Theorem 4, both sides informed | Conditional choice across seller information sets is checked for finite quote grids; unrestricted prices, weak-limit passage and achievability remain. |
-| Distributive Power | Theorem 5, welfare cost of favoring buyers | Not yet formalized; depends on the attainable-region result and optimizing over matchings. |
-| Distributive Power | Theorem 6, communication requirements | Not yet formalized; signal sufficiency and message-count lower bounds remain. |
+| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The three-message construction, fixed-matching implementation or approximation, full PBE lower bounds, and verifying the hypotheses of the frontier and public-lottery steps remain. Not yet a proof of Theorem 1. |
+| Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
+| Distributive Power | Theorem 3(a)–(d), matching alone | Not yet formalized. The silent equilibria and their limiting payoff characterizations, including the transfer to silent policies with both sides informed, remain. |
+
+For Theorem 1(a) and (b), the assembly uses a constant floor and the whole
+triangle at an efficient matching. For (c), it explicitly expresses any
+point of the triangle as a public lottery between the independent-matching
+floor vertex and one point on the efficient full-trade edge, including the
+degenerate triangle; closure under public lotteries is still an input. For
+(d), it identifies the union of matching-specific triangles with the
+frontier region assuming the frontier maximum is attained. The module also
+checks the compact-sublevel maximum step of Lemma 2 and derives
+monotonicity and concavity from attained optima and feasible mixing; it
+does not yet verify these hypotheses for the actual space of couplings or
+derive continuity. The local secure-profit proofs do not presume existence
+of a monopoly price and remain reusable across the three instruments.
 
 This project does not formalize numerical experiments or numerical examples.
