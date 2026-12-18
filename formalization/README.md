@@ -4,6 +4,9 @@ The source is the pair of public PDFs at repository commit
 [`83cd82b`](https://github.com/mingyfu/research-notes/tree/83cd82b956ce52010bec4e3bc6d843304ad5fd33).
 A newer Distributive Power PDF was published on main at [`0a85b6b`](https://github.com/mingyfu/research-notes/commit/0a85b6b030008a95239b73f04bf4a4c4e72d0363). The Distributive Power coverage below is still for the earlier snapshot; that paper is paused while Countervailing Power is prioritized.
 
+The common-rank result below was checked against Lemma A.2 in the newer
+Countervailing Power PDF at the same `0a85b6b` commit (PDF blob `31ec364`).
+
 The project pins Lean and Mathlib to v4.28.1. From this directory:
 
 ```sh
@@ -62,11 +65,22 @@ therefore admits an optimal floor-price offer that serves everyone.
 The separate extension of menus defined only on the realized support
 and posterior signal implementation are not yet included.
 
+`ResearchNotes.CommonRank` checks the revenue bound of Lemma A.2(i) for
+the capped common-rank curves, including positive shifts and negative
+continuations. It takes the rank-path IC inequalities on the closed unit
+interval as hypotheses, and bounds expected payments plus an explicit
+allocation deficit by the separate-price benchmark minus endpoint utility.
+It also checks the per-service weak-acceptance calculation attaining that
+benchmark. The proof integrates a finite secant bound and does not use an
+envelope derivative. The almost-everywhere equality conclusion of (ii),
+the bundle statement (iii), and implementability of these rank curves by
+a signal are not asserted by this module.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, support-only menu extension, the comonotone simultaneous construction, the perturbation for arbitrary optimal menus, and the optimization over sortings remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, support-only menu extension, the comonotone simultaneous signal construction, the almost-everywhere allocation conclusion for optimal menus (building on the checked deficit bound), and the optimization over sortings remain. |
 | Distributive Power | Theorem 1, no private information | Local seller lower bound available; the signal construction and fixed/limiting matching arguments remain. |
 | Distributive Power | Theorem 2, informed sellers | Uniform secure-deviation step available; seller imitation, achievability and equilibrium robustness remain. |
 | Distributive Power | Theorem 3, informed buyers | Unconditional pricing supremum and local deviation bound available; fixed-matching and free-matching achievability remain. |
