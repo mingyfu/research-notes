@@ -15,3 +15,4 @@ import ResearchNotes.MenuPricing
 import ResearchNotes.CommonRank
 import ResearchNotes.FiniteMartingale
 import ResearchNotes.DistributiveRegions
+import ResearchNotes.PublicLottery

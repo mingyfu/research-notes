@@ -102,7 +102,12 @@ For Theorem 1(a) and (b), the assembly uses a constant floor and the whole
 triangle at an efficient matching. For (c), it explicitly expresses any
 point of the triangle as a public lottery between the independent-matching
 floor vertex and one point on the efficient full-trade edge, including the
-degenerate triangle; closure under public lotteries is still an input. For
+degenerate triangle. `ResearchNotes.PublicLottery` then derives closure
+of the robust implementation region from Definition 2, assuming that
+exact equilibria glue and positive-probability branches of any approximate
+equilibrium restrict with at most inverse-weight tolerance. These
+assumptions are stated on policy payoff sets; their derivation from
+tagged strategies and E1–E4 in the full trading model remains open. For
 (d), it identifies the union of matching-specific triangles with the
 frontier region assuming the frontier maximum is attained. The module also
 checks the compact-sublevel maximum step of Lemma 2 and derives
