@@ -63,8 +63,14 @@ utility at type zero and integrable payments, earns no more than the
 posted-price supremum. A finite grid bounds each menu payment by a mixture
 of weak-acceptance posted prices plus the mesh width. The capped law
 therefore admits an optimal floor-price offer that serves everyone.
-The separate extension of menus defined only on the realized support
-and posterior signal implementation are not yet included.
+`ResearchNotes.SupportMenu` extends the result to menus defined only
+on a full-mass set of realized types. The utility envelope includes the
+outside option; slopes at original types are preserved even at kinks and
+atoms. The extension is monotone and agrees with original payments on
+those types, so its expected-payment bound also applies to the original
+menu. It includes the capped equal-revenue law and does not require the
+original payment to be separately assumed integrable. Posterior signal
+implementation remains open.
 
 `ResearchNotes.CommonRank` checks the revenue bound of Lemma A.2(i) for
 the capped common-rank curves, including positive shifts and negative
@@ -93,7 +99,7 @@ implementing the general signal on the relevant task space are separate steps.
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, support-only menu extension, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a)–(d), matching alone | Not yet formalized. The silent equilibria and their limiting payoff characterizations, including the transfer to silent policies with both sides informed, remain. |
