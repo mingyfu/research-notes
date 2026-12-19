@@ -94,7 +94,7 @@ implementing the general signal on the relevant task space are separate steps.
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
 | Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, support-only menu extension, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
-| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The three-message construction, fixed-matching implementation or approximation, full PBE lower bounds, and verifying the hypotheses of the frontier and public-lottery steps remain. Not yet a proof of Theorem 1. |
+| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a)–(d), matching alone | Not yet formalized. The silent equilibria and their limiting payoff characterizations, including the transfer to silent policies with both sides informed, remain. |
 
@@ -115,5 +115,16 @@ monotonicity and concavity from attained optima and feasible mixing; it
 does not yet verify these hypotheses for the actual space of couplings or
 derive continuity. The local secure-profit proofs do not presume existence
 of a monopoly price and remain reusable across the three instruments.
+
+`ResearchNotes.ThreeMessages` verifies the seven-cell distribution in
+Appendix A.2, equation (13): normalization, aggregate first moment,
+positivity of the large cells for small positive τ, and a measurable
+three-by-three message rule on the original probability space. The rule
+preserves the prior and gives each cell its specified mass and first
+moment, from the two threshold groups. The parameter choice permits v to be
+strictly above and arbitrarily close to the prior mean, as required
+by the construction. This is signal feasibility only;
+it does not assert that a particular payoff is implemented or verify
+Appendix A.3's limiting-menu equilibrium argument.
 
 This project does not formalize numerical experiments or numerical examples.
