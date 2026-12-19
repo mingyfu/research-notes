@@ -95,6 +95,17 @@ finite simplex. Deriving the convex-order hypothesis directly from the
 truncated-mean constraints, extending to general bounded distributions, and
 implementing the general signal on the relevant task space are separate steps.
 
+`ResearchNotes.FiniteEquilibrium` encodes exact E1–E4 for finite
+seller and buyer observations, with finite-support equilibrium prices but
+**unrestricted nonnegative real deviations**. On-path trade and rejection
+follow from the sign of the unnormalized Bayesian net-value moment.
+E1 and E4 together force acceptance strictly below the column lower bound;
+E2 then gives the summed secure-revenue bound for arbitrary row-specific
+deviations. Every quote used by an occupied row is individually optimal.
+These are equilibrium consequences, not existence or full implementation
+for any signal construction. The module does not introduce a price-grid
+restriction on deviations or imply robustness to approximate play.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
