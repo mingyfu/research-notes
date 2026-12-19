@@ -19,3 +19,4 @@ import ResearchNotes.PublicLottery
 import ResearchNotes.ThreeMessages
 import ResearchNotes.SupportMenu
 import ResearchNotes.FiniteEquilibrium
+import ResearchNotes.PoolingEquilibrium

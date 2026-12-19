@@ -106,6 +106,16 @@ These are equilibrium consequences, not existence or full implementation
 for any signal construction. The module does not introduce a price-grid
 restriction on deviations or imply robustness to approximate play.
 
+`ResearchNotes.PoolingEquilibrium` gives a necessary-and-sufficient
+finite test for an exact common-price equilibrium in the same
+posterior-mean game. On-path revenue with acceptance at indifference is
+compared to each positive occupied-column minimum times inclusive demand.
+Necessity approaches those cutoffs from below without assuming tie
+acceptance in the original equilibrium. Sufficiency uses pessimistic
+off-path means and rejects off-path ties. The tests cover all real
+nonnegative deviations, not just a grid. This is an existence criterion
+at a proposed pooled price, not uniqueness or an all-equilibrium guarantee.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
