@@ -123,15 +123,28 @@ branch equilibria, and any two branch equilibria glue using the union
 of their finite price supports. The buyer and seller ex-ante payoffs
 are the probability-weighted branch payoffs, independently of the
 equilibrium conditions. The argument leaves all nonnegative real
-deviations available. It does not yet give the approximate-equilibrium
-restriction or a lifting theorem for arbitrary observation spaces.
+deviations available. Approximate restriction is checked separately below; a lifting theorem
+for arbitrary observation spaces remains open.
+
+`ResearchNotes.InterimEquilibrium` verifies the same restriction for
+positive interim tolerance: E1 and E2 may have error, while E3 and E4
+stay exact. In a publicly tagged game, each branch inherits the **same**
+tolerance, not tolerance divided by its weight, and the joint policy
+inherits the minimum branch cutoff for its all-equilibrium payoff
+guarantee. Exact feasibility is preserved. Also, when cell values lie
+in `[0,V]`, a buyer's expected payment at every quote is at most
+`V + δ`, even for arbitrarily large off-path deviations. A strict margin below
+all compatible cell means yields a quantitative secure-revenue bound.
+These results
+are for finite observations and finite-support equilibrium prices, not
+the full observation spaces or the manuscript's signal construction.
 
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
 | Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
-| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and approximate/full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
+| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a)–(d), matching alone | Not yet formalized. The silent equilibria and their limiting payoff characterizations, including the transfer to silent policies with both sides informed, remain. |
 
@@ -145,8 +158,9 @@ exact equilibria glue and positive-probability branches of any approximate
 equilibrium restrict with at most inverse-weight tolerance. These
 assumptions are stated on policy payoff sets; their derivation from
 tagged strategies and E1–E4 in the full trading model remains open;
-exact finite-observation gluing, restriction and payoff aggregation
-are checked separately in `ResearchNotes.TaggedEquilibrium`. For
+finite-observation gluing, same-tolerance restriction and payoff aggregation
+are checked in `ResearchNotes.TaggedEquilibrium` and
+`ResearchNotes.InterimEquilibrium`. For
 (d), it identifies the union of matching-specific triangles with the
 frontier region assuming the frontier maximum is attained. The module also
 checks the compact-sublevel maximum step of Lemma 2 and derives
