@@ -116,12 +116,22 @@ off-path means and rejects off-path ties. The tests cover all real
 nonnegative deviations, not just a grid. This is an existence criterion
 at a proposed pooled price, not uniqueness or an all-equilibrium guarantee.
 
+`ResearchNotes.TaggedEquilibrium` checks the public-lottery step for
+the finite posterior-mean E1–E4 model. With positive lottery weights and
+both sides observing the tag, exact joint equilibria restrict to exact
+branch equilibria, and any two branch equilibria glue using the union
+of their finite price supports. The buyer and seller ex-ante payoffs
+are the probability-weighted branch payoffs, independently of the
+equilibrium conditions. The argument leaves all nonnegative real
+deviations available. It does not yet give the approximate-equilibrium
+restriction or a lifting theorem for arbitrary observation spaces.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
 | Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
-| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and public-tag hypotheses. Not yet a proof of Theorem 1. |
+| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and approximate/full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a)–(d), matching alone | Not yet formalized. The silent equilibria and their limiting payoff characterizations, including the transfer to silent policies with both sides informed, remain. |
 
@@ -134,7 +144,9 @@ of the robust implementation region from Definition 2, assuming that
 exact equilibria glue and positive-probability branches of any approximate
 equilibrium restrict with at most inverse-weight tolerance. These
 assumptions are stated on policy payoff sets; their derivation from
-tagged strategies and E1–E4 in the full trading model remains open. For
+tagged strategies and E1–E4 in the full trading model remains open;
+exact finite-observation gluing, restriction and payoff aggregation
+are checked separately in `ResearchNotes.TaggedEquilibrium`. For
 (d), it identifies the union of matching-specific triangles with the
 frontier region assuming the frontier maximum is attained. The module also
 checks the compact-sublevel maximum step of Lemma 2 and derives
