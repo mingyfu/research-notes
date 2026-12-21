@@ -139,6 +139,22 @@ These results
 are for finite observations and finite-support equilibrium prices, not
 the full observation spaces or the manuscript's signal construction.
 
+`ResearchNotes.SilentUninformed` and `ResearchNotes.SilentMatchingCompact`
+prove Distributive Power Theorem 3(a). With neither side informed and no
+messages, E4 fixes the posterior mean at the matching welfare after every
+quote, and E3 is automatic. All exact equilibria give buyer surplus zero
+and seller revenue equal to that mean; charging the mean gives exact
+existence. For every interim tolerance `0 ≤ δ ≤ 1`, both payoffs are within
+`(H + 2) * sqrt δ` of those exact payoffs. The quote law is an arbitrary
+probability measure on the nonnegative real line, not necessarily finitely
+supported; integrability follows from buyer obedience and bounded values.
+For compact metric type spaces and a continuous nonnegative value function,
+the fixed-marginal matching set is compact in the weak topology, its minimum
+and maximum welfare are attained, and mixtures preserving the two marginals
+fill the interval. Definition 2 then gives exactly `{0} × [W₋, W*]`.
+No atomlessness, full-support, or monotonicity assumption is needed for
+this uninformed case.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
@@ -146,7 +162,8 @@ the full observation spaces or the manuscript's signal construction.
 | Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
-| Distributive Power | Theorem 3(a)–(d), matching alone | Not yet formalized. The silent equilibria and their limiting payoff characterizations, including the transfer to silent policies with both sides informed, remain. |
+| Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
+| Distributive Power | Theorem 3(b)–(d), matching alone with initial information | Not yet formalized. The remaining silent-equilibrium and limiting-payoff characterizations, including the transfer to silent policies with both sides informed, remain. |
 
 For Theorem 1(a) and (b), the assembly uses a constant floor and the whole
 triangle at an efficient matching. For (c), it explicitly expresses any
