@@ -24,3 +24,4 @@ import ResearchNotes.TaggedEquilibrium
 import ResearchNotes.InterimEquilibrium
 import ResearchNotes.SilentUninformed
 import ResearchNotes.SilentMatchingCompact
+import ResearchNotes.SilentSellerInformed
