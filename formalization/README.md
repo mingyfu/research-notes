@@ -185,6 +185,32 @@ The closed E4 interval allows both exact pooled quotes used in the
 necessity proof. The formal result uses Definition 2 (exact existence
 plus small-error robustness) of that public version.
 
+`ResearchNotes.SilentBuyerPricing`, `ResearchNotes.SilentBuyerRegion`, and
+`ResearchNotes.SilentBuyerMatching` prove Theorem 3(c) for the public PDF
+at `0a85b6b`, §7, Definition 6, and Supplement S5.1. The inclusive-tail
+monopoly objective is upper semicontinuous and attains its maximum on the
+bounded nonnegative price interval (atoms allowed). Prices above the value
+bound add no monopoly outcome, even if optimum revenue is zero. Every maximizing
+price supports an exact equilibrium; every exact equilibrium earns
+monopoly revenue and uses optimal prices almost surely. For approximate
+equilibria, undercutting gives a uniform seller revenue bound, and the
+revenue deficit of the clipped undercut converges to zero. Compactness
+and the Lipschitz stop-loss surplus give uniform all-equilibrium buyer
+payoff bounds at a fixed matching with arbitrary slack around the range
+of monopoly surpluses. The closure/intersection in Definition 6 follows
+from the exact pure-price witnesses and these bounds. The conditional
+buyer forecast is constructed by weighting the matching by realized
+value and projecting to the buyer marginal, then taking a bounded
+Radon–Nikodym density. The full matching game has jointly measurable
+acceptance/beliefs, E1 and E4 on a common almost-everywhere buyer set
+for all nonnegative prices, E2 against every such deviation, and E3
+in bounded test-function form. A measurable null-row repair transfers
+every approximate payoff to the reduced game; actual product-law
+payments and net buyer surplus are integrable without a first moment
+of the quote itself. The proof transfers the sufficiency bound in one
+direction and lifts all exact monopoly-price witnesses in the other,
+rather than claiming equality of the equilibrium strategy spaces.
+
 ## Main-result coverage
 
 | Manuscript | Main result | Status and open mathematical steps |
@@ -194,7 +220,8 @@ plus small-error robustness) of that public version.
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
 | Distributive Power | Theorem 3(b), matching alone with only sellers informed | Checked for public PDF `0a85b6b`: row-wise Markov price kernels, E1–E4 (posterior-mean interval), payoffs from realized values, exact pooling witnesses and robustness of full extraction. |
-| Distributive Power | Theorem 3(c)–(d), matching alone with buyers informed | Not yet formalized. The monopoly-price and silent encoding characterizations remain. |
+| Distributive Power | Theorem 3(c), matching alone with only buyers informed | Proved for public PDF `0a85b6b` in `SilentBuyerPricing.theorem3c_silent_matching`: E1–E4, actual payoffs, monopoly attainment and pure witnesses, arbitrary quote-law robustness, and Definition 6 closure/vanishing payoff spread. |
+| Distributive Power | Theorem 3(d), matching alone with both sides informed | Not yet formalized. Silent encoding and its uniform equilibrium guarantee remain. |
 
 For Theorem 1(a) and (b), the assembly uses a constant floor and the whole
 triangle at an efficient matching. For (c), it explicitly expresses any
