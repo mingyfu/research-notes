@@ -165,9 +165,14 @@ full extraction by the arbitrary-quote-law proof for part (a). The
 conditional moment estimate and compact limit argument verify why
 continuous centered moments vanish along an implementing limit, and the
 matching moments themselves are shown continuous for weak convergence.
-The region theorem is conditional: the continuous tests must identify
-the essential endpoints, and the quote-game reduction and pooling
-witnesses still need to be linked to full kernel-based E1–E4.
+`ResearchNotes.SilentSellerIdentification` now constructs the seller's
+conditional mean as the density of the value-weighted quality marginal,
+identifies it from bounded continuous tests, and instantiates the region
+theorem on the compact space of matchings with the given marginals. The
+result `theorem3b_reduced_silent_matching` proves the exact characterization
+within the reduced quote game, without additional moment-identification
+or compactness hypotheses. Linking the full kernel-based E1–E4 to this
+game, including lifting the pooling witnesses, remains open.
 
 ## Main-result coverage
 
@@ -177,7 +182,7 @@ witnesses still need to be linked to full kernel-based E1–E4.
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
-| Distributive Power | Theorem 3(b), matching alone with only sellers informed | Pooling endpoints, robust extraction, and the compact moment-limit characterization are checked in the reduced game; full E1–E4 kernel reduction and continuous-test identification remain. |
+| Distributive Power | Theorem 3(b), matching alone with only sellers informed | The complete reduced quote-game characterization is checked, including construction and identification of the seller conditional mean on the compact matching fiber. Full E1–E4 kernel reduction and lifting of pooling witnesses remain. |
 | Distributive Power | Theorem 3(c)–(d), matching alone with buyers informed | Not yet formalized. The monopoly-price and silent encoding characterizations remain. |
 
 For Theorem 1(a) and (b), the assembly uses a constant floor and the whole

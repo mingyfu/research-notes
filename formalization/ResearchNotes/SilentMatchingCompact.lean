@@ -21,12 +21,12 @@ variable {Q V : Type*} [MetricSpace Q] [MetricSpace V] [CompactSpace Q] [Compact
 
 variable (G : ProbabilityMeasure Q) (F : ProbabilityMeasure V)
 
-private def marginalFiber : Set (ProbabilityMeasure (Q × V)) :=
+def marginalFiber : Set (ProbabilityMeasure (Q × V)) :=
   {π | π.map measurable_fst.aemeasurable = G ∧ π.map measurable_snd.aemeasurable = F}
 
 omit [MetricSpace Q] [MetricSpace V] [CompactSpace Q] [CompactSpace V]
   [BorelSpace Q] [BorelSpace V] [BorelSpace (Q × V)] in
-private theorem fiber_mem_iff (π : ProbabilityMeasure (Q × V)) :
+theorem fiber_mem_iff (π : ProbabilityMeasure (Q × V)) :
     π ∈ marginalFiber G F ↔
       (π : Measure (Q × V)).map Prod.fst = (G : Measure Q) ∧
       (π : Measure (Q × V)).map Prod.snd = (F : Measure V) := by
@@ -37,7 +37,7 @@ private theorem fiber_mem_iff (π : ProbabilityMeasure (Q × V)) :
   · rintro ⟨h₁, h₂⟩
     exact ⟨ProbabilityMeasure.toMeasure_injective h₁, ProbabilityMeasure.toMeasure_injective h₂⟩
 
-private theorem fiber_isCompact : IsCompact (marginalFiber G F) := by
+theorem fiber_isCompact : IsCompact (marginalFiber G F) := by
   apply IsClosed.isCompact
   apply IsClosed.inter
   · exact isClosed_eq (ProbabilityMeasure.continuous_map continuous_fst) continuous_const
