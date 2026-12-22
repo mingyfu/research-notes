@@ -26,3 +26,4 @@ import ResearchNotes.SilentUninformed
 import ResearchNotes.SilentMatchingCompact
 import ResearchNotes.SilentSellerInformed
 import ResearchNotes.SilentSellerIdentification
+import ResearchNotes.SilentSellerKernel

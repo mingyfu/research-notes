@@ -103,16 +103,18 @@ theorem pooling_mem {l w u q : ℝ} (hl : 0 ≤ l) (hq : q ∈ Icc l w) (hu : w 
 /-- Necessary restriction in Definition 2: any successful approximating
 family must close the gap between the essential lower seller mean and the
 prior mean. It must also drive buyer surplus to zero. -/
-theorem implementation_forces_mean_gap {P : Type*} {l w u : P → ℝ}
-    (hl : ∀ p, 0 ≤ l p) (hlw : ∀ p, l p ≤ w p) (hwu : ∀ p, w p ≤ u p)
-    {z : Payoff} (hz : robustlyImplements (fun p δ => payoffs (l p) (w p) (u p) δ) z) :
+theorem implementation_forces_mean_gap_of_pooling {P : Type*} {l w : P → ℝ}
+    {game : P → ℝ → Set Payoff}
+    (high : ∀ p, (0, w p) ∈ game p 0)
+    (low : ∀ p, (w p - l p, l p) ∈ game p 0)
+    {z : Payoff} (hz : robustlyImplements game z) :
     z.1 = 0 ∧ ∀ ε > 0, ∃ p, |w p - z.2| ≤ ε ∧ w p - l p ≤ 2 * ε := by
   have h : ∀ ε > 0, |z.1| ≤ ε ∧ ∃ p, |w p - z.2| ≤ ε ∧ w p - l p ≤ 2 * ε := by
     intro ε hε
     obtain ⟨p, η, hη, _, hall⟩ := hz ε hε
     have hδ : (0 : ℝ) ∈ Icc 0 η := ⟨le_rfl, hη.le⟩
-    have h1 := hall 0 hδ _ (pooling_mem (hl p) ⟨hlw p, le_rfl⟩ (hwu p))
-    have h2 := hall 0 hδ _ (pooling_mem (hl p) ⟨le_rfl, hlw p⟩ (hwu p))
+    have h1 := hall 0 hδ _ (high p)
+    have h2 := hall 0 hδ _ (low p)
     refine ⟨?_, p, h1.2, ?_⟩
     · simpa using h1.1
     · have hw := (abs_le.mp h1.2).2
@@ -123,6 +125,14 @@ theorem implementation_forces_mean_gap {P : Type*} {l w u : P → ℝ}
   have hp : 0 < |z.1| := abs_pos.mpr hn
   have ha := (h (|z.1| / 2) (by positivity)).1
   linarith
+
+theorem implementation_forces_mean_gap {P : Type*} {l w u : P → ℝ}
+    (hl : ∀ p, 0 ≤ l p) (hlw : ∀ p, l p ≤ w p) (hwu : ∀ p, w p ≤ u p)
+    {z : Payoff} (hz : robustlyImplements (fun p δ => payoffs (l p) (w p) (u p) δ) z) :
+    z.1 = 0 ∧ ∀ ε > 0, ∃ p, |w p - z.2| ≤ ε ∧ w p - l p ≤ 2 * ε :=
+  implementation_forces_mean_gap_of_pooling
+    (fun p => by simpa using pooling_mem (hl p) ⟨hlw p, le_rfl⟩ (hwu p))
+    (fun p => pooling_mem (hl p) ⟨le_rfl, hlw p⟩ (hwu p)) hz
 
 /-- Any matching whose seller conditional means are constant robustly
 implements its full-extraction payoff, in this reduced equilibrium set. -/
@@ -188,15 +198,14 @@ theorem conditional_moment_bound {Q : Type*} [MeasurableSpace Q] (ν : Measure Q
 /-- The limiting-matching step of Theorem 3(b), in continuous moment
 coordinates. The bound on each moment is supplied by the essential lower
 seller mean; equality of the moments identifies mean independence. -/
-theorem limit_moments_of_implementation {P I : Type*} [TopologicalSpace P] [CompactSpace P]
-    {l w u : P → ℝ} (hl : ∀ p, 0 ≤ l p) (hlw : ∀ p, l p ≤ w p)
-    (hwu : ∀ p, w p ≤ u p) (hwc : Continuous w)
+theorem limit_moments_of_mean_gap {P I : Type*} [TopologicalSpace P] [CompactSpace P]
+    {l w : P → ℝ} (hwc : Continuous w)
     (moment : I → P → ℝ) (hm : ∀ i, Continuous (moment i))
     (bound : I → ℝ) (hb : ∀ i, 0 ≤ bound i)
     (herror : ∀ p i, |moment i p| ≤ (w p - l p) * bound i)
-    {z : Payoff} (hz : robustlyImplements (fun p δ => payoffs (l p) (w p) (u p) δ) z) :
+    {z : Payoff} (hzero : z.1 = 0)
+    (happ : ∀ ε > 0, ∃ p, |w p - z.2| ≤ ε ∧ w p - l p ≤ 2 * ε) :
     ∃ p, z = (0, w p) ∧ ∀ i, moment i p = 0 := by
-  obtain ⟨hzero, happ⟩ := implementation_forces_mean_gap hl hlw hwu hz
   let e (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
   have hep (n : ℕ) : 0 < e n := by dsimp [e]; positivity
   have hed (n : ℕ) : e (n + 1) ≤ e n := by
@@ -232,6 +241,17 @@ theorem limit_moments_of_implementation {P I : Type*} [TopologicalSpace P] [Comp
         (tendsto_const_nhds (x := bound i))
     exact le_of_tendsto_of_tendsto' tendsto_const_nhds ht fun n =>
       mem_iInter.mp (mem_iInter.mp hp n).2 i
+
+theorem limit_moments_of_implementation {P I : Type*} [TopologicalSpace P] [CompactSpace P]
+    {l w u : P → ℝ} (hl : ∀ p, 0 ≤ l p) (hlw : ∀ p, l p ≤ w p)
+    (hwu : ∀ p, w p ≤ u p) (hwc : Continuous w)
+    (moment : I → P → ℝ) (hm : ∀ i, Continuous (moment i))
+    (bound : I → ℝ) (hb : ∀ i, 0 ≤ bound i)
+    (herror : ∀ p i, |moment i p| ≤ (w p - l p) * bound i)
+    {z : Payoff} (hz : robustlyImplements (fun p δ => payoffs (l p) (w p) (u p) δ) z) :
+    ∃ p, z = (0, w p) ∧ ∀ i, moment i p = 0 := by
+  obtain ⟨hzero, happ⟩ := implementation_forces_mean_gap hl hlw hwu hz
+  exact limit_moments_of_mean_gap hwc moment hm bound hb herror hzero happ
 
 /-- A characterization conditional on the continuous moment test for
 mean independence connecting back to essential endpoints. -/

@@ -60,7 +60,7 @@ variable (G : ProbabilityMeasure Q) (F : ProbabilityMeasure V)
 local notation "P" => SilentUninformed.marginalFiber G F
 
 /-- A measurable version of the seller's forecast, with its defining
-conditioning identity against bounded continuous functions of quality.
+conditioning identity against measurable real functions of quality.
 The bounds are the bounds on realized values, not restrictions on quotes. -/
 structure SellerForecast (Z : C(Q × V, ℝ)) (H : ℝ) where
   mean : P → Q → ℝ
@@ -68,7 +68,7 @@ structure SellerForecast (Z : C(Q × V, ℝ)) (H : ℝ) where
   nonneg_mean : ∀ π, 0 ≤ᵐ[(G : Measure Q)] mean π
   bounded_mean : ∀ π, mean π ≤ᵐ[(G : Measure Q)] fun _ => H
   integrable_mean : ∀ π, Integrable (mean π) (G : Measure Q)
-  condition : ∀ (π : P) (f : Q →ᵇ ℝ),
+  condition : ∀ (π : P) (f : Q → ℝ), Measurable f →
     (∫ x, f x.1 * Z x ∂π.val.val) = ∫ q, f q * mean π q ∂(G : Measure Q)
 
 /-- A conditional mean can be constructed from the weak matching itself:
@@ -117,12 +117,12 @@ def SellerForecast.ofMatching (Z : C(Q × V, ℝ)) {H : ℝ}
     filter_upwards [hdb π] with q hq
     simpa only [ENNReal.toReal_ofReal hH] using
       ENNReal.toReal_mono ENNReal.ofReal_ne_top hq
-  · intro π f
+  · intro π f hf
     letI := finiteρ π
     calc
       _ = ∫ q, f q ∂(ρ π) := by
         unfold ρ
-        rw [integral_map measurable_fst.aemeasurable f.continuous.aestronglyMeasurable,
+        rw [integral_map measurable_fst.aemeasurable hf.aestronglyMeasurable,
           integral_withDensity_eq_integral_toReal_smul hz
             (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
         apply integral_congr_ae
@@ -144,7 +144,7 @@ omit [CompactSpace Q] [CompactSpace V] [BorelSpace Q] [BorelSpace V] [BorelSpace
 theorem SellerForecast.integral_mean {Z : C(Q × V, ℝ)} {H : ℝ}
     (s : SellerForecast G F Z H) (π : P) :
     (∫ q, s.mean π q ∂(G : Measure Q)) = matchedWelfare G F Z π := by
-  simpa [matchedWelfare] using (s.condition π (1 : Q →ᵇ ℝ)).symm
+  simpa [matchedWelfare] using (s.condition π (fun _ => 1) measurable_const).symm
 
 omit [CompactSpace Q] [CompactSpace V] [BorelSpace Q] [BorelSpace V] [BorelSpace (Q × V)] in
 theorem SellerForecast.lower_ae {Z : C(Q × V, ℝ)} {H : ℝ}
@@ -157,13 +157,16 @@ theorem SellerForecast.upper_ae {Z : C(Q × V, ℝ)} {H : ℝ}
   exact ae_le_essSup ⟨H, s.bounded_mean π⟩
 
 set_option maxHeartbeats 500000 in
-/-- The fully instantiated compact-matching characterization for the reduced
-quote game. No separate continuity or identification hypotheses on the
-seller means are needed. Only the usual conditioning identity is used. -/
-theorem theorem3b_reduced_matching {Z : C(Q × V, ℝ)} {H : ℝ}
-    (s : SellerForecast G F Z H) :
-    {z | robustlyImplements (fun (π : P) δ =>
-        payoffs (s.lower G F π) (matchedWelfare G F Z π) (s.upper G F π) δ) z} =
+/-- Transfer the characterization to a game whose payoffs map into the
+reduced game and which has both exact pooling witnesses. Necessity uses
+the two original-game witnesses, not a converse payoff inclusion. -/
+theorem theorem3b_matching_of_payoff_sandwich {Z : C(Q × V, ℝ)} {H : ℝ}
+    (s : SellerForecast G F Z H) (game : P → ℝ → Set Payoff)
+    (included : ∀ π δ, game π δ ⊆
+      payoffs (s.lower G F π) (matchedWelfare G F Z π) (s.upper G F π) δ)
+    (high : ∀ π, (0, matchedWelfare G F Z π) ∈ game π 0)
+    (low : ∀ π, (matchedWelfare G F Z π - s.lower G F π, s.lower G F π) ∈ game π 0) :
+    {z | robustlyImplements game z} =
     {z | ∃ π : P, z = (0, matchedWelfare G F Z π) ∧
         s.mean π =ᵐ[(G : Measure Q)] fun _ => matchedWelfare G F Z π} := by
   letI : CompactSpace P := isCompact_iff_compactSpace.mp (SilentUninformed.fiber_isCompact G F)
@@ -180,12 +183,6 @@ theorem theorem3b_reduced_matching {Z : C(Q × V, ℝ)} {H : ℝ}
       _ ≤ ∫ q, s.mean π q ∂(G : Measure Q) :=
         integral_mono_ae (integrable_const _) (s.integrable_mean π) (s.lower_ae G F π)
       _ = w π := s.integral_mean G F π
-  have hwu (π : P) : w π ≤ u π := by
-    calc
-      w π = ∫ q, s.mean π q ∂(G : Measure Q) := (s.integral_mean G F π).symm
-      _ ≤ ∫ _ : Q, u π ∂(G : Measure Q) :=
-        integral_mono_ae (s.integrable_mean π) (integrable_const _) (s.upper_ae G F π)
-      _ = u π := by simp
   have hwc : Continuous w :=
     (ProbabilityMeasure.continuous_integral_continuousMap Z).comp continuous_subtype_val
   let moment (f : Q →ᵇ ℝ) (π : P) :=
@@ -201,7 +198,7 @@ theorem theorem3b_reduced_matching {Z : C(Q × V, ℝ)} {H : ℝ}
       moment f π = (∫ q, f q * s.mean π q ∂(G : Measure Q)) -
         w π * (∫ q, f q ∂(G : Measure Q)) := by
     unfold moment
-    rw [s.condition π f, hmap f π]
+    rw [s.condition π f f.continuous.measurable, hmap f π]
   have herror (π : P) (f : Q →ᵇ ℝ) :
       |moment f π| ≤ (w π - l π) * (2 * ‖f‖) := by
     rw [hmom f π]
@@ -231,14 +228,58 @@ theorem theorem3b_reduced_matching {Z : C(Q × V, ℝ)} {H : ℝ}
   ext z
   constructor
   · intro hz
-    obtain ⟨π, hπ, htests⟩ := limit_moments_of_implementation hl hlw hwu hwc
-      moment hm (fun f => 2 * ‖f‖) (fun _ => by positivity) herror hz
+    obtain ⟨hzero, happ⟩ := implementation_forces_mean_gap_of_pooling high low hz
+    obtain ⟨π, hπ, htests⟩ := limit_moments_of_mean_gap hwc
+      moment hm (fun f => 2 * ‖f‖) (fun _ => by positivity) herror hzero happ
     exact ⟨π, hπ, hid π htests⟩
   · rintro ⟨π, rfl, hπ⟩
-    apply implements_of_equal_endpoints π
-    · exact (essInf_congr_ae hπ).trans (essInf_const' _)
-    · exact (essSup_congr_ae hπ).trans (essSup_const' _)
-    · exact (hl π).trans (hlw π)
+    intro ε hε
+    let η := min 1 ((ε / (w π + 2)) ^ 2)
+    have hw : 0 ≤ w π := (hl π).trans (hlw π)
+    have hn : 0 < w π + 2 := by linarith
+    have hη : 0 < η := lt_min zero_lt_one (pow_pos (div_pos hε hn) 2)
+    have hl' : l π = w π := (essInf_congr_ae hπ).trans (essInf_const' _)
+    have hu' : u π = w π := (essSup_congr_ae hπ).trans (essSup_const' _)
+    refine ⟨π, η, hη, ⟨_, high π⟩, ?_⟩
+    intro d hd z hz
+    have hz' : z ∈ payoffs (l π) (w π) (u π) d := included π d hz
+    rw [hl', hu'] at hz'
+    obtain ⟨μ, hμ, a, m, heq, rfl⟩ := hz'
+    rw [heq.buyer_eq_of_equal_endpoints]
+    have h1 : d ≤ 1 := hd.2.trans (min_le_left _ _)
+    have h2 : d ≤ (ε / (w π + 2)) ^ 2 := hd.2.trans (min_le_right _ _)
+    have hs := Real.sqrt_le_sqrt h2
+    rw [Real.sqrt_sq (div_nonneg hε.le hn.le)] at hs
+    have hb : (w π + 2) * Real.sqrt d ≤ ε := by
+      rw [mul_comm]
+      exact (le_div_iff₀ hn).mp hs
+    have hc := heq.toUninformed.close_payoffs hw le_rfl ⟨hd.1, h1⟩
+    exact ⟨hc.1.trans hb, hc.2.trans hb⟩
+
+/-- The compact-matching characterization for the reduced quote game. -/
+theorem theorem3b_reduced_matching {Z : C(Q × V, ℝ)} {H : ℝ}
+    (s : SellerForecast G F Z H) :
+    {z | robustlyImplements (fun (π : P) δ =>
+        payoffs (s.lower G F π) (matchedWelfare G F Z π) (s.upper G F π) δ) z} =
+    {z | ∃ π : P, z = (0, matchedWelfare G F Z π) ∧
+        s.mean π =ᵐ[(G : Measure Q)] fun _ => matchedWelfare G F Z π} := by
+  have hb (π : P) : 0 ≤ s.lower G F π ∧
+      s.lower G F π ≤ matchedWelfare G F Z π ∧
+      matchedWelfare G F Z π ≤ s.upper G F π := by
+    have hf : (ae (G : Measure Q)).IsBoundedUnder (· ≤ ·) (s.mean π) :=
+      ⟨H, s.bounded_mean π⟩
+    refine ⟨Filter.le_liminf_of_le (Filter.IsBounded.isCobounded_ge hf) (s.nonneg_mean π), ?_, ?_⟩
+    · rw [← s.integral_mean G F π]
+      simpa using integral_mono_ae (integrable_const (s.lower G F π))
+        (s.integrable_mean π) (s.lower_ae G F π)
+    · rw [← s.integral_mean G F π]
+      simpa using integral_mono_ae (s.integrable_mean π)
+        (integrable_const (s.upper G F π)) (s.upper_ae G F π)
+  apply theorem3b_matching_of_payoff_sandwich G F s _ (fun _ _ => Subset.rfl)
+  · intro π
+    simpa using pooling_mem (hb π).1 ⟨(hb π).2.1, le_rfl⟩ (hb π).2.2
+  · intro π
+    exact pooling_mem (hb π).1 ⟨le_rfl, (hb π).2.1⟩ (hb π).2.2
 
 /-- The reduced-game characterization stated entirely in terms of the
 given marginals and the continuous nonnegative match value. -/
