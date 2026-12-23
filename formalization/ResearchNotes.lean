@@ -30,3 +30,4 @@ import ResearchNotes.SilentSellerKernel
 import ResearchNotes.SilentBuyerPricing
 import ResearchNotes.SilentBuyerRegion
 import ResearchNotes.SilentBuyerMatching
+import ResearchNotes.ScalarMartingale

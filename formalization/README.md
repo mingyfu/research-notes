@@ -28,7 +28,9 @@ lake build
   its expected conditional score with the expected realized reward.
 - `ResearchNotes.PosteriorMeans`: conditional means preserve the unconditional
   mean and contract all integrated stop-loss payoffs, for integrable real values.
-  The converse implementability of a contracted law is not asserted.
+  The general bounded-support converse for convex-test order is verified separately
+  in `ResearchNotes.ScalarMartingale` (the stop-loss-to-convex-test bridge is
+  still separate).
 
 ## Verified scope
 
@@ -215,7 +217,9 @@ rather than claiming equality of the equilibrium strategy spaces.
 
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; posterior implementability, the comonotone simultaneous signal construction, and the optimization over sortings remain. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
+| Countervailing Power | Lemma A.1, bounded-interval martingale coupling | Proved in `scalar_martingale_iff_convex_order` for arbitrary probability measures on the same compact interval, with actual marginal laws and almost-everywhere row conditional means. `scalar_signal_of_convex_order` reverses the law into an experiment. |
+| Countervailing Power | Lemma A.3, regrouping | Value-level two-slot construction checked in `two_slot_value_regrouping`; the common signal may be arbitrary, and the joint prior over slots is constructed, not fixed. General finite-slot induction, task-characteristic lift and across-cell relabeling remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; the capped-law truncated-mean-to-convex-test bridge, general simultaneous task-level regrouping, and the optimization over sortings remain. Scalar posterior implementation from convex order is now checked (Lemma A.1), including reversal into a signal; two-slot value regrouping is checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -256,3 +260,26 @@ it does not assert that a particular payoff is implemented or verify
 Appendix A.3's limiting-menu equilibrium argument.
 
 This project does not formalize numerical experiments or numerical examples.
+
+### Bounded-interval scalar signals (Lemma A.1)
+
+`ResearchNotes.ScalarMartingale` formalizes Strassen's theorem in the
+bounded real interval setting used in the Countervailing Power paper
+(public PDF at `0a85b6b`, blob `31ec364`). Convex order is tested against
+all real-valued convex functions on the real line. A continuous-dual
+separation argument uses the supremum of affine minorants, then finite
+intersection compactness of probability laws, giving exact marginal
+laws and continuous martingale tests. Disintegration and identification
+of nonnegative densities turn those tests into an a.e. row-mean identity.
+Jensen gives the converse. The reverse conditional kernel is a genuine
+experiment with the prescribed signal law. No finite support, density,
+or absence of atoms is assumed. Both signs of service values are covered
+by arbitrary real interval endpoints.
+
+The common-signal pullback and binary product in
+`scalar_rank_kernel` and `two_slot_value_regrouping` verify part of the
+value-space construction of Lemma A.3. They preserve each marginal and
+conditional mean, not an arbitrary exogenous joint bundle prior.
+Equation (13), i.e. sufficiency of truncated-mean comparisons for convex
+order, is not yet formalized; neither the full task-space implementation
+nor Theorem 1 is asserted.
