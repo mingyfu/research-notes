@@ -31,3 +31,6 @@ import ResearchNotes.SilentBuyerPricing
 import ResearchNotes.SilentBuyerRegion
 import ResearchNotes.SilentBuyerMatching
 import ResearchNotes.ScalarMartingale
+import ResearchNotes.TaskRegrouping
+import ResearchNotes.StopLossOrder
+import ResearchNotes.FloorSignal

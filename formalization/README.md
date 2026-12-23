@@ -29,8 +29,8 @@ lake build
 - `ResearchNotes.PosteriorMeans`: conditional means preserve the unconditional
   mean and contract all integrated stop-loss payoffs, for integrable real values.
   The general bounded-support converse for convex-test order is verified separately
-  in `ResearchNotes.ScalarMartingale` (the stop-loss-to-convex-test bridge is
-  still separate).
+  in `ResearchNotes.ScalarMartingale`; the exact stop-loss/truncated-mean
+  equivalence is now proved in `ResearchNotes.StopLossOrder`.
 
 ## Verified scope
 
@@ -49,15 +49,16 @@ the closed-form tail area (including zero revenue), and the cap
 on a uniform probability space. It verifies its weak tail, posted-price
 revenue, mean and all truncated moments, and proves that its marginal
 truncated-mean comparison against the prior is equivalent to the paper's
-floor constraints. This does not yet construct a joint law or information
-policy implementing that marginal distribution for a given prior.
+floor constraints. This module constructs the marginal only; `ResearchNotes.FloorSignal`
+now implements it by a signal for an arbitrary bounded nonnegative prior.
 
 `ResearchNotes.FloorMinimum` proves a least feasible revenue floor exists.
 For a bounded nonnegative prior of positive mean, the constructed capped
 law attains that floor, stays within the prior's value cap, and meets every
 truncated-mean comparison. The floor also lower-bounds posted-price revenue
 for every nonnegative stop-loss contraction on the prior's probability space.
-The law-level result does not yet implement the law by a signal.
+The signal attaining this least floor is now constructed in
+`ResearchNotes.FloorSignal`.
 
 `ResearchNotes.MenuPricing` proves that for a single nonnegative service,
 any weakly IC menu on the whole bounded type interval, with a nonnegative
@@ -71,8 +72,8 @@ outside option; slopes at original types are preserved even at kinks and
 atoms. The extension is monotone and agrees with original payments on
 those types, so its expected-payment bound also applies to the original
 menu. It includes the capped equal-revenue law and does not require the
-original payment to be separately assumed integrable. Posterior signal
-implementation remains open.
+original payment to be separately assumed integrable. The same support-menu inequality is applied to the implemented posterior
+law in `ResearchNotes.FloorSignal.floor_signal_menu_optimal`.
 
 `ResearchNotes.CommonRank` checks the revenue bound of Lemma A.2(i) for
 the capped common-rank curves, including positive shifts and negative
@@ -93,9 +94,9 @@ from convex-order comparisons (indeed finite maxima of affine tests suffice).
 It verifies both marginals, the martingale row moments, and a normalized
 finite signal kernel conditional on the prior state, including states
 with zero mass. This uses separation of the compact convex image of the
-finite simplex. Deriving the convex-order hypothesis directly from the
-truncated-mean constraints, extending to general bounded distributions, and
-implementing the general signal on the relevant task space are separate steps.
+finite simplex. The general bounded-interval and truncated-mean steps are now separately
+verified in `ScalarMartingale` and `StopLossOrder`; fixed-cell task
+implementation is in `TaskRegrouping`.
 
 `ResearchNotes.FiniteEquilibrium` encodes exact E1–E4 for finite
 seller and buyer observations, with finite-support equilibrium prices but
@@ -218,8 +219,9 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
 | Countervailing Power | Lemma A.1, bounded-interval martingale coupling | Proved in `scalar_martingale_iff_convex_order` for arbitrary probability measures on the same compact interval, with actual marginal laws and almost-everywhere row conditional means. `scalar_signal_of_convex_order` reverses the law into an experiment. |
-| Countervailing Power | Lemma A.3, regrouping | Value-level two-slot construction checked in `two_slot_value_regrouping`; the common signal may be arbitrary, and the joint prior over slots is constructed, not fixed. General finite-slot induction, task-characteristic lift and across-cell relabeling remain. |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, posterior stop-loss contraction, the revenue-floor inequalities, the minimizing floor and its capped marginal law, and single-service welfare accounting are checked; the capped-law truncated-mean-to-convex-test bridge, general simultaneous task-level regrouping, and the optimization over sortings remain. Scalar posterior implementation from convex order is now checked (Lemma A.1), including reversal into a signal; two-slot value regrouping is checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. |
+| Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
+| Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Across-cell measurable coupling and exact population relabeling (Supplement S2) remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, scalar posterior implementation, Eq. (13), the nonnegative single-service minimum (Lemma 1(ii)), fixed-cell finite-slot task regrouping, and single-service welfare accounting are checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. The signed-value optimal mixture of Lemma 1(i), jointly measurable across-cell implementation/hidden relabeling (Supplement S2), and optimization over sortings remain. |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -280,6 +282,38 @@ The common-signal pullback and binary product in
 `scalar_rank_kernel` and `two_slot_value_regrouping` verify part of the
 value-space construction of Lemma A.3. They preserve each marginal and
 conditional mean, not an arbitrary exogenous joint bundle prior.
-Equation (13), i.e. sufficiency of truncated-mean comparisons for convex
-order, is not yet formalized; neither the full task-space implementation
-nor Theorem 1 is asserted.
+
+### Truncated-mean order, least floor, and finite task regrouping
+
+`ResearchNotes.StopLossOrder.scalar_convex_order_iff_truncated_mean` proves
+equation (13) in both directions for arbitrary probability laws on the same
+compact interval. The proof approximates every continuous convex test
+uniformly by an affine term plus nonnegative weighted hinge terms, with
+exact interpolation on each grid cell; no finite-support assumption on
+either law is used. Equal means and truncated-mean inequalities now
+suffice for a genuine martingale experiment.
+
+`ResearchNotes.FloorSignal.capped_floor_signal` uses the existing least-floor
+certificate and that equivalence to build a probability law with the exact
+capped equal-revenue tail on the prior interval `[0,M]`, and a Markov signal
+from the prior to that posterior (the reverse kernel certifies the posterior
+mean). It proves the minimum of posted-price revenue over all compact-interval
+convex-order contractions. `zero_mean_floor` treats the degenerate case.
+`floor_signal_menu_optimal` bounds arbitrary weakly IC/IR menus on a
+full-mass support set for the implemented posterior and verifies that
+the floor sells to everyone. These close the bounded nonnegative
+single-service steps of Lemma 1(ii), not the signed-value optimization
+of Lemma 1(i).
+
+`ResearchNotes.TaskRegrouping.finite_task_regrouping_iff` proves the iff
+in Lemma A.3 within a fixed public type/workload cell. A deterministic
+value map from the original standard Borel task population admits a
+posterior kernel; composing it with the scalar rank kernel preserves the
+whole task law and recovers the value row almost surely.
+A finite-product induction preserves every task coordinate kernel
+simultaneously, and Jensen supplies necessity. The signal law can be
+arbitrary, and the joint portfolio law is constructed rather than fixed.
+The remaining population-level steps are jointly measurable conditional
+coupling across public cells and hidden relabeling that preserves each task
+population exactly (Supplement S2). These results do not assert
+Countervailing Power Theorem 1.
