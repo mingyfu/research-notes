@@ -34,3 +34,5 @@ import ResearchNotes.ScalarMartingale
 import ResearchNotes.TaskRegrouping
 import ResearchNotes.StopLossOrder
 import ResearchNotes.FloorSignal
+import ResearchNotes.SignedService
+import ResearchNotes.SignedMixture

@@ -219,9 +219,11 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Manuscript | Main result | Status and open mathematical steps |
 | --- | --- | --- |
 | Countervailing Power | Lemma A.1, bounded-interval martingale coupling | Proved in `scalar_martingale_iff_convex_order` for arbitrary probability measures on the same compact interval, with actual marginal laws and almost-everywhere row conditional means. `scalar_signal_of_convex_order` reverses the law into an experiment. |
+| Countervailing Power | Lemma 1(i), signed single service | Proved for bounded priors on an interval containing zero: attained maximum in (4), optimal capped equal-revenue positive component plus pooled nonpositive component (or degenerate zero-surplus law), actual martingale experiment and optimal posted quote (weak acceptance at equality), with unrestricted support-defined IC/IR menu revenue bound and corresponding procurement surplus upper bound. See `SignedService`, `SignedMixture`. |
+| Countervailing Power | Lemma 2, mixture inequality | Two-way finite probability-law mixing: concavity of the attained value in (4), including atom-containing signed laws; measurable families and other comparative statics are not claimed here. |
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
 | Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Across-cell measurable coupling and exact population relabeling (Supplement S2) remain. |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, scalar posterior implementation, Eq. (13), the nonnegative single-service minimum (Lemma 1(ii)), fixed-cell finite-slot task regrouping, and single-service welfare accounting are checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. The signed-value optimal mixture of Lemma 1(i), jointly measurable across-cell implementation/hidden relabeling (Supplement S2), and optimization over sortings remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, scalar posterior implementation, Eq. (13), the nonnegative single-service minimum (Lemma 1(ii)), fixed-cell finite-slot task regrouping, and single-service welfare accounting are checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. The signed single-service optimum (Lemma 1(i)) is now checked. Jointly measurable across-cell implementation/hidden relabeling (Supplement S2), and optimization over sortings remain. |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -302,8 +304,8 @@ convex-order contractions. `zero_mean_floor` treats the degenerate case.
 `floor_signal_menu_optimal` bounds arbitrary weakly IC/IR menus on a
 full-mass support set for the implemented posterior and verifies that
 the floor sells to everyone. These close the bounded nonnegative
-single-service steps of Lemma 1(ii), not the signed-value optimization
-of Lemma 1(i).
+single-service steps of Lemma 1(ii); the signed-value optimization is
+checked separately below.
 
 `ResearchNotes.TaskRegrouping.finite_task_regrouping_iff` proves the iff
 in Lemma A.3 within a fixed public type/workload cell. A deterministic
@@ -317,3 +319,41 @@ The remaining population-level steps are jointly measurable conditional
 coupling across public cells and hidden relabeling that preserves each task
 population exactly (Supplement S2). These results do not assert
 Countervailing Power Theorem 1.
+
+
+### Signed single-service optimum and mixture concavity (Lemmas 1(i), 2)
+
+`ResearchNotes.SignedService` extends support-defined single-service IC/IR
+menus to signed types. Clipping the value to its nonnegative part and
+subtracting the utility at zero weakly increases menu revenue; strictly
+positive quote demand is unchanged. Bounded support provides integrability
+of the extension, and it agrees with the original realized menu even at
+kinks. Thus arbitrary real menu payments on the support obey the posted-price
+upper bound. The strict-tail revenue representation is weakly lower
+semicontinuous by Portmanteau, and the feasible convex-order set of bounded
+probability laws is weakly compact. The signed objective (4) attains its
+maximum (`signed_surplus_attained`).
+
+`ResearchNotes.SignedMixture` splits any bounded law at zero using normalized
+restrictions, with precise zero-weight conventions. Its positive conditional
+law is replaced by a capped equal-revenue law at **its own** monopoly revenue
+with exactly the same mean and a convex-order contraction (not merely the
+least-revenue floor). The nonpositive component is pooled at its conditional
+mean. Their mixture preserves the objective (4), with exact positive-part
+value and revenue accounting; if the positive mass is zero the pooled
+nonpositive prior has zero surplus. On an interval containing zero (which
+can be chosen to enclose any bounded service-value support),
+`signed_optimal_signal` constructs an optimal experiment using the bounded
+martingale kernel theorem, and `signed_optimal_posted_signal` certifies the
+actual posted-price response, revenue optimality over support-defined IC/IR
+menus, and attainment of the value in (4). The positive component buys at
+the floor with weak acceptance; in the degenerate case a prohibitive quote
+induces no purchase. `signed_service_surplus_upper_support` bounds the buyer
+surplus of every support-defined IC/IR seller best response that achieves at
+least the posted-price benchmark. No additional integrability assumptions
+on its original off-support menu are required.
+
+`scalarValue_mix_ge` verifies the finite two-prior mixture concavity in
+Lemma 2 by mixing attained optimal laws. This is not the measurable
+selection/integration over a continuum of public types needed for
+Supplement S2 and Theorem 1.
