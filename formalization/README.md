@@ -222,8 +222,8 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Countervailing Power | Lemma 1(i), signed single service | Proved for bounded priors on an interval containing zero: attained maximum in (4), optimal capped equal-revenue positive component plus pooled nonpositive component (or degenerate zero-surplus law), actual martingale experiment and optimal posted quote (weak acceptance at equality), with unrestricted support-defined IC/IR menu revenue bound and corresponding procurement surplus upper bound. See `SignedService`, `SignedMixture`. |
 | Countervailing Power | Lemma 2, mixture inequality | Two-way finite probability-law mixing: concavity of the attained value in (4), including atom-containing signed laws; measurable families and other comparative statics are not claimed here. |
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
-| Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Across-cell measurable coupling and exact population relabeling (Supplement S2) remain. |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, scalar posterior implementation, Eq. (13), the nonnegative single-service minimum (Lemma 1(ii)), fixed-cell finite-slot task regrouping, and single-service welfare accounting are checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. The signed single-service optimum (Lemma 1(i)) is now checked. Jointly measurable across-cell implementation/hidden relabeling (Supplement S2), and optimization over sortings remain. |
+| Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is now proved in `conditional_finite_task_regrouping`; exact randomized population assignment and variable-workload assembly remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, scalar posterior implementation, Eq. (13), the nonnegative single-service minimum (Lemma 1(ii)), fixed-cell finite-slot task regrouping, and single-service welfare accounting are checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. The signed single-service optimum (Lemma 1(i)) is now checked. Conditional Strassen (S2.1), tagged finite-slot kernel assembly and upper semicontinuity of the signed value are now checked. Measurable optimizer selection, exact hidden-shift population assignment and optimization over sortings remain. |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -315,9 +315,9 @@ whole task law and recovers the value row almost surely.
 A finite-product induction preserves every task coordinate kernel
 simultaneously, and Jensen supplies necessity. The signal law can be
 arbitrary, and the joint portfolio law is constructed rather than fixed.
-The remaining population-level steps are jointly measurable conditional
-coupling across public cells and hidden relabeling that preserves each task
-population exactly (Supplement S2). These results do not assert
+The across-cell conditional coupling is now addressed below; the exact
+randomized population assignment and workload assembly in Supplement S2
+remain. These results do not assert
 Countervailing Power Theorem 1.
 
 
@@ -357,3 +357,41 @@ on its original off-support menu are required.
 Lemma 2 by mixing attained optimal laws. This is not the measurable
 selection/integration over a continuum of public types needed for
 Supplement S2 and Theorem 1.
+
+### Conditional martingale coupling and tagged task regrouping (Supplement S2.1)
+
+`ResearchNotes.ConditionalMartingale.finite_conditional_martingale_kernel`
+proves Lemma S2.1 on a compact metric public-cell space and a compact
+interval of service values, for any finite measure of public cells
+(including zero mass). The prior and posterior families are Markov
+kernels and convex order is required on a common full-measure set.
+The resulting law on (cell, posterior mean, true value) preserves **both
+joint** cell/value marginals, and the disintegrated row has mean exactly
+the posterior mean almost everywhere. The proof uses finite-dimensional
+separation and compactness, applying the already verified scalar dual
+inequality cell by cell and integrating it; no measurable selection of
+individual Strassen couplings is assumed. The kernel form also gives the
+conditional expectation certificate.
+
+`ResearchNotes.ConditionalRegrouping.conditional_finite_task_regrouping`
+pulls this coupling back to an arbitrary common measurable signal and
+lifts each scalar law to the full standard Borel task characteristic,
+carrying the public tag in the deterministic value map. A finite
+conditional product preserves every slot's entire tagged-task marginal,
+its public tag almost surely, and all posterior means simultaneously.
+It does not require equality merely of unconditional value marginals.
+This establishes the jointly measurable conditional-kernel construction
+in Lemma A.3/S2.1 for finitely many slots, with a common probability base;
+variable workloads can be handled by restricting to the relevant cells
+but their population-level assembly is not yet formalized. Exact
+randomized population implementation with hidden uniform shifts in S2
+remains distinct, as does sorting maximization in Theorem 1.
+
+`ResearchNotes.ValueRegularity.scalar_convexOrder_closed` proves joint
+closedness in prior and posterior law. `scalarValue_usc` proves that
+the attained signed optimal value is upper semicontinuous in the prior
+by closed projection along the compact posterior-law coordinate;
+`scalarValue_borel` proves its Borel measurability for the weak topology.
+This is not a measurable choice of an optimal posterior law or price
+for every public cell; that selection and implementation, and the full
+Theorem 1(i)–(iii), remain open.

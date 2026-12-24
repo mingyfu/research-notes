@@ -226,14 +226,15 @@ theorem scalar_coupling_of_convex_order (hH : L ≤ H)
 
 
 /-- Equality of nonnegative densities from continuous test integrals. -/
-private theorem ae_eq_of_continuous_tests (μ : Measure I) [IsFiniteMeasure μ]
-    {f g : I → ℝ} (hf : Measurable f) (hg : Measurable g)
+theorem ae_eq_of_continuous_tests {Z : Type*} [MetricSpace Z] [CompactSpace Z]
+    [MeasurableSpace Z] [BorelSpace Z] (μ : Measure Z) [IsFiniteMeasure μ]
+    {f g : Z → ℝ} (hf : Measurable f) (hg : Measurable g)
     (hif : Integrable f μ) (hig : Integrable g μ)
     (hnf : ∀ x, 0 ≤ f x) (hng : ∀ x, 0 ≤ g x)
-    (ht : ∀ C : C(I, ℝ), (∫ x, C x * f x ∂μ) = ∫ x, C x * g x ∂μ) :
+    (ht : ∀ C : C(Z, ℝ), (∫ x, C x * f x ∂μ) = ∫ x, C x * g x ∂μ) :
     f =ᵐ[μ] g := by
-  let a : I → ℝ≥0∞ := fun x => ENNReal.ofReal (f x)
-  let b : I → ℝ≥0∞ := fun x => ENNReal.ofReal (g x)
+  let a : Z → ℝ≥0∞ := fun x => ENNReal.ofReal (f x)
+  let b : Z → ℝ≥0∞ := fun x => ENNReal.ofReal (g x)
   letI : IsFiniteMeasure (μ.withDensity a) := isFiniteMeasure_withDensity_ofReal hif.2
   letI : IsFiniteMeasure (μ.withDensity b) := isFiniteMeasure_withDensity_ofReal hig.2
   have ha : Measurable a := hf.ennreal_ofReal

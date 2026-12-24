@@ -15,11 +15,11 @@ local notation "I" => Set.Icc L H
 
 /-- Lift an experiment about values to tasks by conditioning the original
 task population on its deterministic value. -/
-theorem lift_value_kernel {Ω T : Type*} [MeasurableSpace Ω] [MeasurableSpace T]
-    [StandardBorelSpace T] [Nonempty T]
+theorem lift_value_kernel {Ω T Y : Type*} [MeasurableSpace Ω] [MeasurableSpace T]
+    [StandardBorelSpace T] [Nonempty T] [MeasurableSpace Y] [MeasurableSpace.CountablyGenerated Y]
     (lam : ProbabilityMeasure Ω) (tau : ProbabilityMeasure T)
-    (f : T → I) (hf : Measurable f)
-    (K : Kernel Ω I) [IsMarkovKernel K]
+    (f : T → Y) (hf : Measurable f)
+    (K : Kernel Ω Y) [IsMarkovKernel K]
     (hmap : (tau : Measure T).map f = K ∘ₘ (lam : Measure Ω)) :
     ∃ J : Kernel Ω T, IsMarkovKernel J ∧
       J ∘ₘ (lam : Measure Ω) = (tau : Measure T) ∧

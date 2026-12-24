@@ -36,3 +36,6 @@ import ResearchNotes.StopLossOrder
 import ResearchNotes.FloorSignal
 import ResearchNotes.SignedService
 import ResearchNotes.SignedMixture
+import ResearchNotes.ConditionalMartingale
+import ResearchNotes.ConditionalRegrouping
+import ResearchNotes.ValueRegularity
