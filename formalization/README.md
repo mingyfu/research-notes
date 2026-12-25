@@ -223,7 +223,7 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Countervailing Power | Lemma 2, mixture inequality | Two-way finite probability-law mixing: concavity of the attained value in (4), including atom-containing signed laws; measurable families and other comparative statics are not claimed here. |
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
 | Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is now proved in `conditional_finite_task_regrouping`; exact randomized population assignment and variable-workload assembly remain. |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, scalar posterior implementation, Eq. (13), the nonnegative single-service minimum (Lemma 1(ii)), fixed-cell finite-slot task regrouping, and single-service welfare accounting are checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. The signed single-service optimum (Lemma 1(i)) is now checked. Conditional Strassen (S2.1), tagged finite-slot kernel assembly and upper semicontinuity of the signed value are now checked. Measurable optimizer selection, exact hidden-shift population assignment and optimization over sortings remain. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, scalar posterior implementation, Eq. (13), the nonnegative single-service minimum (Lemma 1(ii)), fixed-cell finite-slot task regrouping, and single-service welfare accounting are checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. The signed single-service optimum (Lemma 1(i)) is now checked. Conditional Strassen (S2.1), measurable optimal signed shapes and prices, exact common-rank joint tagged laws, optimal fixed finite-slot task portfolios, and concavity under arbitrary measurable mixtures (Lemma 2) are now checked. Exact hidden-shift population assignment with variable workloads and optimization over sortings remain. |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -354,9 +354,8 @@ least the posted-price benchmark. No additional integrability assumptions
 on its original off-support menu are required.
 
 `scalarValue_mix_ge` verifies the finite two-prior mixture concavity in
-Lemma 2 by mixing attained optimal laws. This is not the measurable
-selection/integration over a continuum of public types needed for
-Supplement S2 and Theorem 1.
+Lemma 2 by mixing attained optimal laws. The measurable-family version is
+now checked separately in ValueConcavity below.
 
 ### Conditional martingale coupling and tagged task regrouping (Supplement S2.1)
 
@@ -392,6 +391,60 @@ closedness in prior and posterior law. `scalarValue_usc` proves that
 the attained signed optimal value is upper semicontinuous in the prior
 by closed projection along the compact posterior-law coordinate;
 `scalarValue_borel` proves its Borel measurability for the weak topology.
-This is not a measurable choice of an optimal posterior law or price
-for every public cell; that selection and implementation, and the full
-Theorem 1(i)–(iii), remain open.
+### Measurable optimal shapes, prices, and common-rank portfolios (Supplement S2)
+
+`ResearchNotes.CompactSelection.compact_measurable_selection` proves a
+general closed-family selection theorem: every nonempty closed-valued
+family in a compact metric range whose closed-set hits are measurable
+has a measurable selector. It chooses the first compatible closed ball
+of a countable dense sequence at each shrinking radius; nested compact
+intersection and convergence of the centers produce the selector.
+`ValueSelection.scalar_optimal_posterior_borel` applies it to a closed
+threshold graph on prior, surplus threshold, and posterior laws.
+`LawMeasurability` proves that continuous test integrals generate the
+weak Borel sigma algebra and evaluations are weak-Borel measurable
+(Portmanteau plus a pi-system argument); a Markov kernel and a
+weak-Borel probability-law family can be converted in both directions.
+`ConditionalOptimization` combines optimal scalar law selection with
+the conditional martingale coupling, with exact value in every row.
+
+`ShapeSelection.scalar_optimal_shape_borel` proves a measurable choice
+of the paper's compact signed capped equal-revenue shape parameters
+(weight, nonpositive atom, floor and cap), including zero-mass or
+zero-floor degeneracies. The floor is parameterized as the minimum of
+two nonnegative bounded coordinates; the weakly continuous shape-law
+map is verified by dominated convergence and the mixture integral
+identity. The representation covers a scalar maximizing law by the
+signed-mixture replacement, and the floor quote attains its monopoly
+revenue and buyer-surplus objective. `conditional_optimal_shape`
+provides actual measurable prior-dependent shape/price maps and a
+Markov kernel of maximizing posterior means.
+
+`ShapeRank.shapeRank_law` identifies the exact law of the unshifted
+common-rank curve from Lemma A.2, with the floor times the positive
+mass as its scaled numerator. It includes ties and the cap atom,
+and the equality is lifted to every public label by
+`taggedShapeRank_law`. No independent ranks are needed across slots.
+`OptimalRegrouping.optimal_conditional_finite_regrouping` assembles
+these maximizing shapes, jointly measurable floor prices, and actual
+tagged task characteristics using one shared uniform rank for a
+fixed finite workload; the exact full task marginals and simultaneous
+conditional means are verified. `shape_menu_bound` specializes the
+rank IC bound to these selected shapes. This establishes the
+kernel-level optimal fixed-workload construction, not the full
+variable-workload exact population implementation via hidden shifts.
+
+`ValueConcavity.scalarValue_measurable_mixture_ge` proves Lemma 2's
+Jensen inequality for an arbitrary measurable family of prior laws
+on a common bounded closed interval: the value of the mixture is
+at least the average of the values. It mixes the measurably selected
+optimal posterior kernels, proves convex order by integrating row
+inequalities, and bounds the mixture monopoly revenue by average
+row revenue for every admissible real price. This is not merely the
+binary-mixture result, and does not assume a finite public type set.
+
+Remaining for Countervailing Power Theorem 1(i)–(iii): exact
+population assignment with the hidden label shifts and variable
+workloads, the full optimization over assignments/sortings and the
+full-model value and implementation theorem. No manuscript PDF
+has been modified.

@@ -39,3 +39,11 @@ import ResearchNotes.SignedMixture
 import ResearchNotes.ConditionalMartingale
 import ResearchNotes.ConditionalRegrouping
 import ResearchNotes.ValueRegularity
+import ResearchNotes.CompactSelection
+import ResearchNotes.ValueSelection
+import ResearchNotes.LawMeasurability
+import ResearchNotes.ConditionalOptimization
+import ResearchNotes.ShapeSelection
+import ResearchNotes.ShapeRank
+import ResearchNotes.OptimalRegrouping
+import ResearchNotes.ValueConcavity
