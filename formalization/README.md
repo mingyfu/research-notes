@@ -443,8 +443,52 @@ inequalities, and bounds the mixture monopoly revenue by average
 row revenue for every admissible real price. This is not merely the
 binary-mixture result, and does not assume a finite public type set.
 
-Remaining for Countervailing Power Theorem 1(i)–(iii): exact
-population assignment with the hidden label shifts and variable
-workloads, the full optimization over assignments/sortings and the
-full-model value and implementation theorem. No manuscript PDF
-has been modified.
+### Variable workloads and exact population distributions (Appendix S2)
+
+- `VariableRegrouping` generalizes conditional rank and task lifts to finite
+  measures, including zero mass. The active slot $j$ uses the **restricted**
+  public-rank measure on its own active cells, rather than the entire padded
+  population. `optimal_variable_regrouping` constructs a common-rank portfolio
+  with maximizing scalar shapes, actual task-characteristic marginals and
+  simultaneous conditional means. No strictly positive active mass is required.
+- `KernelSampler.standardBorel_kernel_sampler` proves the jointly measurable
+  randomization of an arbitrary Markov kernel on a nonempty standard Borel
+  target. The real quantile is treated directly, using Stieltjes CDF right
+  continuity and rational sublevel tests for joint measurability. Exact
+  marginal laws include atoms and unbounded real support. The measurable
+  embedding into the real line and total measurable left inverse give the
+  standard Borel version; no compactness of the task type is assumed.
+- `PopulationShift` proves both Haar rotation identities for the (0,1] rank
+  convention (equivalent to [0,1) up to null endpoints): for each fixed seed,
+  population labels induce the uniform law; for each fixed office label,
+  randomized seeds induce that same law. `ExactPopulation.twoStage_population`
+  composes the workload and portfolio samplers, proving the **joint** law
+  for every fixed pair of seeds and for every fixed pair of labels.
+  `exact_population_active_slots` verifies the entire public-cell/rank/task
+  law and exact active-slot task consumption for every fixed seed pair.
+- `WorkloadSelection.measurable_workload_weights` proves measurable shares
+  from pointwise membership in the convex hull of the finite admissible
+  workload vectors. Admissible sets need only be measurable; a finite mask
+  and compact closed equality graph yield the selector.
+  `measurable_workload_kernel` turns these weights into an actual Markov
+  kernel with exact mean workload and zero mass on inadmissible labels.
+  A support-cardinality bound is not asserted here.
+- `SortingSlots` constructs the slot submeasures from the conditional sorting
+  kernels and the workload lottery. `sortedSlot_values` supplies the tagged
+  value-law equality. `sorting_slot_sum_given_mean` proves that summing all
+  active slots in a category recovers the prescribed type-task sorting,
+  given the prescribed expected workload and slot counts.
+  `optimal_sorted_population` assembles optimal scalar shapes depending
+  only on category and office type (not the workload), active-slot
+  conditional means, and an exact measurable hidden-shift assignment at
+  the level of joint population distributions.
+
+Remaining for Countervailing Power Theorem 1(i)–(iii): assemble the economic
+upper bound and all optimal seller responses in the full model; formalize
+the shifted positive-bloc posterior contraction used in part (iii) in the
+general sorted population; verify individual physical-copy bookkeeping
+beyond the exact measure-level task-characteristic laws, and the compact
+sorting optimization/attainment and value identity. The fixed-sorting
+population construction is a substantial implementation ingredient, not a
+claim that all parts of Theorem 1 are complete. No manuscript PDF has been
+modified.

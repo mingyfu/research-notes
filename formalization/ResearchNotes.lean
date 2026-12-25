@@ -47,3 +47,9 @@ import ResearchNotes.ShapeSelection
 import ResearchNotes.ShapeRank
 import ResearchNotes.OptimalRegrouping
 import ResearchNotes.ValueConcavity
+import ResearchNotes.VariableRegrouping
+import ResearchNotes.KernelSampler
+import ResearchNotes.PopulationShift
+import ResearchNotes.ExactPopulation
+import ResearchNotes.WorkloadSelection
+import ResearchNotes.SortingSlots
