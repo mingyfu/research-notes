@@ -58,3 +58,13 @@ import ResearchNotes.RankSupport
 import ResearchNotes.ShiftedShape
 import ResearchNotes.ShiftedSorting
 import ResearchNotes.RankEconomics
+import ResearchNotes.CellMechanism
+import ResearchNotes.CellAssembly
+import ResearchNotes.RankDirect
+import ResearchNotes.JointMPC
+import ResearchNotes.FixedSortingEconomics
+import ResearchNotes.FiniteMeasureOrder
+import ResearchNotes.SortingCompact
+import ResearchNotes.SortingRowPrices
+import ResearchNotes.SortingRowConvex
+import ResearchNotes.SortingRowDisintegration

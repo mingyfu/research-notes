@@ -537,15 +537,89 @@ They address the main argument rather than numerical illustrations.
   almost everywhere, and leaves precisely `(1-epsilon)` times the sum of
   the unshifted scalar surpluses. Zero-valued services need not be served.
 
-Theorem 1 status: the cell economics in (i), (ii), (iii), finite weighted
-mixing, and the fixed feasible sorting's unshifted and shifted common-rank
-population constructions are verified. They are separate theorems rather
-than a single end-to-end theorem for arbitrary policies in the manuscript.
-Still to verify: derive the per-cell prior/posterior laws and separate
-quote deviation hypotheses directly from the full policy/solution (SP)
-definitions; assemble conditional workload/slot grouping by category,
-integration and the base-return identity into the fixed-sorting payoff
-statements; check physical-copy bookkeeping beyond measure-level
-task-characteristic laws; and prove compact sorting optimization,
-attainment and equality of firm/guaranteed values. No claim of a complete
-formalization of Theorem 1 is made. No manuscript PDF has been modified.
+### Actual direct mechanisms, variable workloads, and the sorting LP
+
+The next layer aligns the verified rank economics with the supplier's actual
+problem (SP), and proves the compact optimization and the rowwise upper
+bound used in Appendix A and Supplement S2 of the public CP PDF
+(blob `31ec3645891743ec50ab7a51949a3b967fb8e407`).
+
+- **CellMechanism:** `CellMenu` defines measurable direct allocation and
+  payment rules over the full bounded vector of reports with pointwise IC,
+  IR and allocation feasibility. Integrability of all payments and utilities
+  follows from IC/IR and bounded values, even if the original payment is
+  negative. `cellPostedMenu` is a genuine direct IC/IR separate-price
+  response, with inclusive-tail revenue for every real quote. Consequently
+  `cell_SP_upper` derives the cell upper bound from the actual (SP)
+  optimality condition and joint convex order, taking marginal convex order
+  and the separate-deviation inequalities as **conclusions**, not assumptions.
+- **CellAssembly:** `ActiveSlots` has exactly the declared category counts
+  in each workload, including empty portfolios. `public_type_SP_upper`
+  averages the actual joint-law SP bound over positive-mass workload cells
+  and applies the finite exact-measure mixture inequality by category.
+  `integrated_SP_upper` integrates the bound across arbitrary public types,
+  given the actual row prior-mixture equalities and integrable aggregate
+  payoff functions.
+- **RankDirect:** constructs the full **joint** posterior vector law from a
+  common rank and the actual separate-floor direct menu on the entire type
+  interval. `rank_direct_cell` pulls every direct IC/IR menu back to the
+  common-rank path, deriving the support and integrability assumptions
+  and passing the revenue ceiling and positive-shift surplus rigidity to
+  the actual seller problem. `rank_direct_floor_optimal` verifies optimality
+  of the explicit floor menu even at epsilon zero.
+- **JointMPC:** `joint_MPC_from_kernel` proves the complete multivariate
+  mean-preserving contraction constraint by Jensen in the finite real
+  vector space, using the actual conditional task-vector means.
+  `shifted_joint_MPC` instantiates this for the shifted joint rank law.
+- **FixedSortingEconomics:** `sorting_floor_integrated` and
+  `sorting_guaranteed_integrated` establish the unshifted selected-menu
+  and strictly shifted *every* optimal-menu payoff identities after
+  averaging all active category slots and workloads and integrating over
+  public types. These have payoffs B+(1-epsilon)S for the selected
+  category-specific optimal shapes; the perturbation can approximate B+S
+  arbitrarily closely. The separate menus are actual direct mechanisms,
+  not just rank-specific allocations.
+- **FiniteMeasureOrder:** continuous nonnegative tests characterize finite
+  measure domination on compact metric spaces. In particular,
+  `workload_mask_closed` proves that domination by a fixed measure
+  restricted to an admissibility set is weakly closed even when the
+  measurable admissibility set itself is not topologically closed.
+- **SortingCompact:** `sortingLP_exists_max` constructs the compact
+  auxiliary finite-measure LP with workload submeasures, full characteristic
+  marginals on each category's own compact metric space, tagged posterior
+  means, and dominated revenue cap measures. All marginal, convex-test,
+  and rational-price-ramp inequalities are weakly closed. All feasible
+  variables have a common finite mass bound derived from their marginals.
+  Full revelation and the bounded revenue cap give a feasible LP point
+  from any feasible sorting/workload assignment. The continuous objective
+  attains its maximum; no externally assumed compact feasible set, no
+  finite price grid, and no atomlessness assumption.
+- **SortingRowPrices, SortingRowConvex:** continuous-test measure
+  domination localizes to row inequalities almost everywhere. Countably
+  many rational quote ramps imply **every real inclusive-tail price cap**,
+  even at atoms: for q<p a sufficiently steep ramp at q equals q on the
+  inclusive p-tail. Rational hinges and two affine tests imply row convex
+  order on a single full-measure set. No uncountable union of null sets.
+- **SortingRowDisintegration:** `sorting_tagged_row_upper` disintegrates
+  actual tagged prior and posterior finite measures with the same public
+  marginal, uses the Radon--Nikodym density of the dominated revenue
+  measure, recovers row convex order and the unrestricted monopoly cap,
+  and proves that the positive posterior welfare minus the cap is at most
+  the integral of the scalar optimal value under the type marginal.
+  It includes zero-mass categories.
+
+Theorem 1 status: the direct-mechanism cell bounds, category-weighted and
+integrated economic bounds, joint conditional-mean implication, fixed
+sorting rank construction and exact shifted payoff identities, and
+attainment of the auxiliary bounded-measure LP with its row upper bound
+are verified. These are not yet a single end-to-end formalization of all
+policies and sortings. Remaining: derive the conditional prior mixtures
+and joint conditional task kernels directly from the exact population
+assignment law for each occupied variable-workload cell; connect the
+tagged prior measure to the sorting's characteristic/value pushforward;
+construct the reverse LP feasible point from measurable optimal row laws
+and scalar posted revenues (attaining the sorting objective); complete
+base-return identity, sorting concavity, optimal sorting and
+firm/guaranteed value equivalence end-to-end, and supplier best-response
+measurable selection for arbitrary policies. All previous qualifications
+on physical-copy bookkeeping remain. No manuscript PDF has been modified.
