@@ -53,3 +53,8 @@ import ResearchNotes.PopulationShift
 import ResearchNotes.ExactPopulation
 import ResearchNotes.WorkloadSelection
 import ResearchNotes.SortingSlots
+import ResearchNotes.PortfolioUpper
+import ResearchNotes.RankSupport
+import ResearchNotes.ShiftedShape
+import ResearchNotes.ShiftedSorting
+import ResearchNotes.RankEconomics

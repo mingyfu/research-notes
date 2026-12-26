@@ -483,12 +483,69 @@ binary-mixture result, and does not assume a finite public type set.
   conditional means, and an exact measurable hidden-shift assignment at
   the level of joint population distributions.
 
-Remaining for Countervailing Power Theorem 1(i)–(iii): assemble the economic
-upper bound and all optimal seller responses in the full model; formalize
-the shifted positive-bloc posterior contraction used in part (iii) in the
-general sorted population; verify individual physical-copy bookkeeping
-beyond the exact measure-level task-characteristic laws, and the compact
-sorting optimization/attainment and value identity. The fixed-sorting
-population construction is a substantial implementation ingredient, not a
-claim that all parts of Theorem 1 are complete. No manuscript PDF has been
-modified.
+### The economic bounds and positive-bloc perturbation (Theorem 1)
+
+The following modules use the same public CP PDF at commit `0a85b6b`.
+They address the main argument rather than numerical illustrations.
+
+- **Part (i), cell upper bound and mixing.**
+  `PortfolioUpper.portfolio_surplus_upper` allows arbitrary correlated
+  posterior values on one private type space, with any finite set of active
+  slots and arbitrary integrable seller menus. A seller best response
+  dominates all separate-quote deviations; the supremum of strict-
+  acceptance revenues suffices, so no favorable tie-breaking or attainment
+  of each scalar quote is necessary. It bounds office utility by the sum
+  of scalar values of the individual prior laws. The weighted aggregation
+  `finite_weighted_value_upper` proves precisely the finite category
+  mixture inequality with arbitrary nonnegative weights (including zero
+  category mass) when the aggregate prior is the normalized weighted
+  **measure**, not just equal in mean. `aggregate_cell_surplus_upper`
+  also handles an arbitrary measurable family of probability rows.
+- **Realized-support IC/IR bridge.** `RankSupport.portfolio_support_extension`
+  completes a genuinely IC/IR rank menu on a common full-measure support
+  (not merely pairwise almost-everywhere incentive inequalities).
+  The compact closure of selected bounded contracts and the outside option
+  preserves all original selected contracts and ties, then chooses a
+  maximizing contract at omitted ranks. The extension is pointwise IC/IR;
+  the original integrals are unchanged by AE equality.
+  `commonRank_payment_bound_support` and
+  `commonRank_bloc_optimal_support` establish the unrestricted rank-menu
+  revenue ceiling and the exact equality/rigidity conclusions of Lemma A.2
+  without requiring the original menu to specify synthetic endpoints.
+- **Part (ii), actual floor response.** `RankEconomics.separate_floor_portfolio`
+  constructs additive posted-floor allocation, payment and utility rules,
+  proves pointwise IC and IR, and derives their precise expected payoffs,
+  including zero prices and zero-valued services. The matching upper bound
+  `shifted_cell_revenue_bound` applies to every integrable IC/IR portfolio
+  menu on its realized support. Take epsilon = 0 for the unshifted
+  maximizing scalar shapes: the explicit separate-price response earns the
+  maximum cell revenue and the sum of the original scalar surpluses.
+- **Part (iii), shifted posterior implementation.**
+  `ShiftedShape.shiftedLaw_contraction` proves the affine contraction
+  of the positive capped component toward its own mean by convexity and
+  Jensen, leaving the nonpositive atom unchanged. It includes zero floors
+  and atoms at zero. The shifted law has the exact comonotone rank
+  representation almost everywhere, has measurable common-rank kernels
+  and retains the exact finite tagged law.
+  `ShiftedSorting.shifted_sorted_population` chooses the unshifted
+  maximizing shapes once per category/type, constructs the contracted
+  posterior law and common-rank assignment, and realizes the actual
+  active-slot task-characteristic measure in every hidden-seed realization.
+  `RankEconomics.shifted_cell_surplus` proves that for every positive shift
+  (up to and including one), **every** revenue-maximizing realized-support
+  menu earns exactly the sum of shifted floor revenues, supplies efficiently
+  almost everywhere, and leaves precisely `(1-epsilon)` times the sum of
+  the unshifted scalar surpluses. Zero-valued services need not be served.
+
+Theorem 1 status: the cell economics in (i), (ii), (iii), finite weighted
+mixing, and the fixed feasible sorting's unshifted and shifted common-rank
+population constructions are verified. They are separate theorems rather
+than a single end-to-end theorem for arbitrary policies in the manuscript.
+Still to verify: derive the per-cell prior/posterior laws and separate
+quote deviation hypotheses directly from the full policy/solution (SP)
+definitions; assemble conditional workload/slot grouping by category,
+integration and the base-return identity into the fixed-sorting payoff
+statements; check physical-copy bookkeeping beyond measure-level
+task-characteristic laws; and prove compact sorting optimization,
+attainment and equality of firm/guaranteed values. No claim of a complete
+formalization of Theorem 1 is made. No manuscript PDF has been modified.
