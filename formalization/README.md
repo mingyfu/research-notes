@@ -220,10 +220,10 @@ rather than claiming equality of the equilibrium strategy spaces.
 | --- | --- | --- |
 | Countervailing Power | Lemma A.1, bounded-interval martingale coupling | Proved in `scalar_martingale_iff_convex_order` for arbitrary probability measures on the same compact interval, with actual marginal laws and almost-everywhere row conditional means. `scalar_signal_of_convex_order` reverses the law into an experiment. |
 | Countervailing Power | Lemma 1(i), signed single service | Proved for bounded priors on an interval containing zero: attained maximum in (4), optimal capped equal-revenue positive component plus pooled nonpositive component (or degenerate zero-surplus law), actual martingale experiment and optimal posted quote (weak acceptance at equality), with unrestricted support-defined IC/IR menu revenue bound and corresponding procurement surplus upper bound. See `SignedService`, `SignedMixture`. |
-| Countervailing Power | Lemma 2, mixture inequality | Two-way finite probability-law mixing: concavity of the attained value in (4), including atom-containing signed laws; measurable families and other comparative statics are not claimed here. |
+| Countervailing Power | Lemma 2, mixture inequality | Concavity of the attained value in (4) for finite mixtures and arbitrary measurable families of bounded signed priors, including atoms. See the subsequent SignedMixture and measurable-mixture sections. |
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
-| Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is now proved in `conditional_finite_task_regrouping`; exact randomized population assignment and variable-workload assembly remain. |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Not yet formalized. Capped-tail pricing, scalar posterior implementation, Eq. (13), the nonnegative single-service minimum (Lemma 1(ii)), fixed-cell finite-slot task regrouping, and single-service welfare accounting are checked. Lemma A.2(i)–(iii) is checked at the rank-menu level. The signed single-service optimum (Lemma 1(i)) is now checked. Conditional Strassen (S2.1), measurable optimal signed shapes and prices, exact common-rank joint tagged laws, optimal fixed finite-slot task portfolios, and concavity under arbitrary measurable mixtures (Lemma 2) are now checked. Exact hidden-shift population assignment with variable workloads and optimization over sortings remain. |
+| Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is proved in `conditional_finite_task_regrouping`; exact hidden-shift population assignment and variable-workload slot aggregation are also proved as separate modules. Their connection to the complete sorting policy remains. |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Partially formalized, not yet end-to-end. Scalar optimum and martingale implementation, measurable optimal shapes, joint common-rank direct menus and shifted payoff, exact hidden-shift variable-workload assignment, integrated SP upper bound given actual tagged population prior equality, and sorting objective concavity and attainment are verified. Remaining: derive the exact tagged joint cell laws and their conditional means from the entire sorting/population policy, measurable supplier response and aggregate utility, and close firm/guaranteed value equivalence (see final status below). |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -626,16 +626,50 @@ bound used in Appendix A and Supplement S2 of the public CP PDF
   prior welfare minus its scalar value, as in (5). The prior welfare
   integral is exactly the corresponding characteristic-measure integral.
 
+- **SortingConcavity:** `sortingLP_mix_feasible` and
+  `sortingLP_mix_objective` prove that componentwise nonnegative mixtures
+  of the four unnormalized measures preserve all eight LP constraints and
+  that the objective is affine. Using both LP equivalence directions,
+  `sorting_value_concave` proves the concavity claim for actual feasible
+  sortings in Appendix A, p. 27, with the mixed sorting's own disintegrated
+  prior, including zero-load rows.
+- **SortingDensity:** for any feasible workload measures summing to the
+  office law, Radon--Nikodym shares sum to one almost everywhere, obey the
+  admissible workload masks, and induce a genuine measurable workload
+  lottery. `loadMeasure_density`, `loadMeasure_integral_mean` and
+  `sortValue_meanLoad` identify the category marginal and sorting objective
+  with the paper's expected-workload weighted integrals. A row property
+  holds under the category marginal exactly when it holds on positive-load
+  rows under the office law. Null types are harmless, with a fixed fallback
+  workload in the constructed lottery.
+- **SortingConditionals:** disintegrates the actual category characteristic
+  measures (nonempty compact metric characteristic spaces), and
+  `sorting_characteristic_prior` proves that their measurable value
+  pushforwards are the exact tagged conditional priors used in the LP.
+- **SortingRowMixture:** `weighted_tagged_rows_ae` proves a general
+  finite weighted-kernel identification lemma by equality of composition
+  products, without dividing by a possibly zero row mass. The cell prior
+  mixture follows from tagged population-law equality via
+  `sorting_cell_prior_mixture`. `sorting_integrated_SP_tagged` derives the
+  integrated SP upper bound in the actual category-marginal form, rather
+  than assuming the pointwise prior mixture or right-hand-side
+  integrability. Its remaining economic hypotheses are tagged prior
+  population equality, joint MPC and seller optimality on occupied
+  cells, and integrability of the aggregate realized utility.
+
 Theorem 1 status: the direct-mechanism cell bounds, category-weighted and
 integrated economic bounds, joint conditional-mean implication, fixed
 sorting rank construction and exact shifted payoff identities, and
-attainment of the actual measure-valued sorting objective are verified.
-These are not yet a single end-to-end formalization of all policies and
-sortings. Remaining: derive conditional prior mixtures and joint
-conditional task kernels directly from the exact population assignment
-law for each occupied variable-workload cell; express the category-type
-marginal as expected workload times the office-type law; connect the
-exact sorting/physical-copy and workload selection implementation;
-prove sorting concavity, firm/guaranteed value equivalence end-to-end,
-and supplier best-response measurable selection for arbitrary policies.
+attainment and concavity of the actual measure-valued sorting objective
+are verified. The conditional characteristic and workload laws, and the
+upper bound from the tagged prior population measure, are now linked to
+the same sorting. These are not yet a single end-to-end formalization of
+all policies and sortings. Remaining: derive the tagged prior population
+equality and joint conditional task kernels from the complete exact
+population assignment policy for each occupied variable-workload cell
+and connect the physical-copy bookkeeping to the sorting implementation
+for dependent category spaces; prove measurable supplier best-response
+selection and aggregate realized utility measurability/integrability for
+arbitrary policies; combine the upper and lower policy constructions into
+the firm/guaranteed value equivalence.
 No manuscript PDF has been modified.

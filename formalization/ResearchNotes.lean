@@ -72,3 +72,7 @@ import ResearchNotes.SortingRowDisintegration
 import ResearchNotes.SortingRowAttainment
 import ResearchNotes.SortingAttainment
 import ResearchNotes.SortingValueIdentity
+import ResearchNotes.SortingConcavity
+import ResearchNotes.SortingDensity
+import ResearchNotes.SortingConditionals
+import ResearchNotes.SortingRowMixture
