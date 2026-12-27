@@ -608,18 +608,34 @@ bound used in Appendix A and Supplement S2 of the public CP PDF
   the integral of the scalar optimal value under the type marginal.
   It includes zero-mass categories.
 
+- **SortingRowAttainment:** constructs the actual tagged posterior measure
+  and a revenue measure with density equal to the measurably selected
+  row's monopoly revenue. All continuous convex tests and price ramps
+  hold (including unrestricted inclusive-tail prices and zero-mass
+  categories), and the row objective attains the scalar optimum.
+- **SortingAttainment:** identifies the actual tagged prior as the value
+  pushforward of the characteristic sorting. Conditional prior laws
+  are unique almost everywhere under the category's type marginal.
+  `sort_to_LP` and `LP_to_sort` prove both directions of the auxiliary
+  LP equivalence, and `sorting_exists_max` proves existence of an
+  optimal feasible measure-valued sorting with actual conditional prior
+  laws, rather than merely an auxiliary LP optimizer.
+- **SortingValueIdentity:** `sorting_value_output_gap` verifies the
+  identity of the category-measure objective with efficient output
+  minus aggregate single-service gap: each row gap is its positive-part
+  prior welfare minus its scalar value, as in (5). The prior welfare
+  integral is exactly the corresponding characteristic-measure integral.
+
 Theorem 1 status: the direct-mechanism cell bounds, category-weighted and
 integrated economic bounds, joint conditional-mean implication, fixed
 sorting rank construction and exact shifted payoff identities, and
-attainment of the auxiliary bounded-measure LP with its row upper bound
-are verified. These are not yet a single end-to-end formalization of all
-policies and sortings. Remaining: derive the conditional prior mixtures
-and joint conditional task kernels directly from the exact population
-assignment law for each occupied variable-workload cell; connect the
-tagged prior measure to the sorting's characteristic/value pushforward;
-construct the reverse LP feasible point from measurable optimal row laws
-and scalar posted revenues (attaining the sorting objective); complete
-base-return identity, sorting concavity, optimal sorting and
-firm/guaranteed value equivalence end-to-end, and supplier best-response
-measurable selection for arbitrary policies. All previous qualifications
-on physical-copy bookkeeping remain. No manuscript PDF has been modified.
+attainment of the actual measure-valued sorting objective are verified.
+These are not yet a single end-to-end formalization of all policies and
+sortings. Remaining: derive conditional prior mixtures and joint
+conditional task kernels directly from the exact population assignment
+law for each occupied variable-workload cell; express the category-type
+marginal as expected workload times the office-type law; connect the
+exact sorting/physical-copy and workload selection implementation;
+prove sorting concavity, firm/guaranteed value equivalence end-to-end,
+and supplier best-response measurable selection for arbitrary policies.
+No manuscript PDF has been modified.

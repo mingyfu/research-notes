@@ -68,3 +68,7 @@ import ResearchNotes.SortingCompact
 import ResearchNotes.SortingRowPrices
 import ResearchNotes.SortingRowConvex
 import ResearchNotes.SortingRowDisintegration
+
+import ResearchNotes.SortingRowAttainment
+import ResearchNotes.SortingAttainment
+import ResearchNotes.SortingValueIdentity
