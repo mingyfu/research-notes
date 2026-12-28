@@ -9,4 +9,4 @@ Mingyang Fu, research note, December 2026.
   - `figures.py`: Figures 2 and 3.
   - `plot_style.py`: colours and fonts shared by the figure scripts.
 
-The numerical methods are described in Supplementary Appendix S5.
+The numerical methods are described in Supplementary Appendix S4.
