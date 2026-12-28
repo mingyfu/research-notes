@@ -76,3 +76,13 @@ import ResearchNotes.SortingConcavity
 import ResearchNotes.SortingDensity
 import ResearchNotes.SortingConditionals
 import ResearchNotes.SortingRowMixture
+
+import ResearchNotes.CellOptimalBounds
+import ResearchNotes.CellPolicyLaws
+import ResearchNotes.ActualPolicyUpper
+import ResearchNotes.PopulationSorting
+import ResearchNotes.DependentSlots
+import ResearchNotes.DependentSorting
+import ResearchNotes.RankCellPolicies
+import ResearchNotes.DependentPopulation
+import ResearchNotes.CompactArgmax

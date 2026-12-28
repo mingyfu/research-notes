@@ -223,7 +223,7 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Countervailing Power | Lemma 2, mixture inequality | Concavity of the attained value in (4) for finite mixtures and arbitrary measurable families of bounded signed priors, including atoms. See the subsequent SignedMixture and measurable-mixture sections. |
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
 | Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is proved in `conditional_finite_task_regrouping`; exact hidden-shift population assignment and variable-workload slot aggregation are also proved as separate modules. Their connection to the complete sorting policy remains. |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Partially formalized, not yet end-to-end. Scalar optimum and martingale implementation, measurable optimal shapes, joint common-rank direct menus and shifted payoff, exact hidden-shift variable-workload assignment, integrated SP upper bound given actual tagged population prior equality, and sorting objective concavity and attainment are verified. Remaining: derive the exact tagged joint cell laws and their conditional means from the entire sorting/population policy, measurable supplier response and aggregate utility, and close firm/guaranteed value equivalence (see final status below). |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Substantial partial formalization. Upper bound from actual characteristic-cell population laws and their disintegrated joint priors/posteriors, exact heterogeneous rank-cell implementation and hidden-shift population laws, measurable posted-floor maximizers and all-optimal-response shifted payoff, and sorting objective concavity and attainment are verified. Remaining: general measurable supplier maximizer existence, a unified policy-value/supremum theorem with the exact paper quantifiers and explicit task-copy bookkeeping (see final status below). |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -657,19 +657,65 @@ bound used in Appendix A and Supplement S2 of the public CP PDF
   population equality, joint MPC and seller optimality on occupied
   cells, and integrability of the aggregate realized utility.
 
-Theorem 1 status: the direct-mechanism cell bounds, category-weighted and
-integrated economic bounds, joint conditional-mean implication, fixed
-sorting rank construction and exact shifted payoff identities, and
-attainment and concavity of the actual measure-valued sorting objective
-are verified. The conditional characteristic and workload laws, and the
-upper bound from the tagged prior population measure, are now linked to
-the same sorting. These are not yet a single end-to-end formalization of
-all policies and sortings. Remaining: derive the tagged prior population
-equality and joint conditional task kernels from the complete exact
-population assignment policy for each occupied variable-workload cell
-and connect the physical-copy bookkeeping to the sorting implementation
-for dependent category spaces; prove measurable supplier best-response
-selection and aggregate realized utility measurability/integrability for
-arbitrary policies; combine the upper and lower policy constructions into
-the firm/guaranteed value equivalence.
+- **CellOptimalBounds:** proves nonnegative and uniformly bounded expected
+  utility of every optimal direct cell menu, even with signed payments;
+  IC bounds the pointwise utility oscillation. Jointly measurable optimal
+  response families have integrable weighted aggregate utility, requiring
+  optimality only on occupied cells.
+- **CellPolicyLaws:** disintegrates the actual finite joint signal and
+  true-value portfolio laws, constructs the conditional mean by integration,
+  and proves exact tagged prior and posterior identities and joint MPC.
+  Zero-mass cells are allowed. **ActualPolicyUpper** uses those identities
+  and the aggregate integrability theorem to remove separate row MPC,
+  prior-mixture and utility-integrability assumptions.
+- **PopulationSorting:** recovers the sorting from actual heterogeneous
+  characteristic-cell population laws, with each active category slot
+  counted exactly once. Office and task conservation and workload
+  admissibility imply sorting feasibility; the expected-load marginal
+  constraint is derived. The value-tagged law is the pushforward of the
+  same actual characteristic measure. `population_policy_upper` proves
+  the firm payoff bound by this recovered sorting, given its actual
+  disintegrated kernels and a jointly measurable optimizing SP response.
+- **DependentSlots / DependentSorting:** construct measurable joint kernels
+  of dependent characteristic types with all prescribed slot marginals.
+  The scalar shifted shape is implemented at the real office type;
+  repeated office tags are removed using their almost-sure identity.
+  The joint workload-cell population laws recover exactly both the
+  original workload measures and the category sorting, without assuming
+  a common characteristic space or treating padded slots as tasks.
+- **RankCellPolicies:** `feasible_sort_rank_cells` takes a feasible sorting,
+  disintegrates its characteristics, selects category-optimal scalar
+  shapes, and constructs the actual joint rank-cell laws. The complete
+  posterior vector is its actual conditional mean; its distribution is
+  the common-rank law almost everywhere on occupied cells.
+  `actual_rank_floor` gives a jointly measurable posted-floor maximizer
+  at every shift, including zero, and the exact perturbed value;
+  `actual_rank_guarantee` gives the same value for every optimal response
+  at a strictly positive shift. `rank_weighted_value` identifies the
+  weighted integral with the category-marginal sorting objective.
+- **DependentPopulation:** `dependent_exact_population` uses two hidden
+  rotations (Supplement S2, p. 44) to give each fixed office label the
+  correct workload/portfolio law and exactly preserve each complete
+  heterogeneous characteristic/rank cell population for every fixed
+  seed, not only in expectation. Task-copy divisibility is modeled at
+  the characteristic-measure level, not by an explicit injective
+  matching of individual copy labels.
+- **CompactArgmax:** a reusable Borel maximizing selection theorem for
+  jointly upper-semicontinuous objectives with compact metric decision
+  space, using closed-set projection and the existing constructive
+  compact selector. This is a component of, not yet a proof of, the
+  general compact-menu supplier best-response result.
+
+Theorem 1 status: the actual policy upper bound and the rank-policy lower
+construction and its economic payoff are now linked to the sorting
+through the actual heterogeneous characteristic and conditional laws.
+The precise remaining steps are general measurable maximizing supplier
+response existence for arbitrary policies (the rank construction already
+has an explicit optimal measurable response); package the proved upper,
+attainment, exact population and perturbation results into a single
+firm/guaranteed value theorem using the paper's quantifiers; relate exact
+characteristic consumption to the paper's unused copy-label coordinate
+if requiring an explicit individual physical-copy matching. No claim
+is made that every arbitrary policy already has a measurable optimal
+response, nor that Theorem 1 is a completed end-to-end Lean declaration.
 No manuscript PDF has been modified.
