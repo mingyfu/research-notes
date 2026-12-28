@@ -86,3 +86,7 @@ import ResearchNotes.DependentSorting
 import ResearchNotes.RankCellPolicies
 import ResearchNotes.DependentPopulation
 import ResearchNotes.CompactArgmax
+import ResearchNotes.USCIntegral
+import ResearchNotes.CompactMenus
+import ResearchNotes.CellSellerExistence
+import ResearchNotes.PolicySolutions

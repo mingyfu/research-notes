@@ -223,7 +223,7 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Countervailing Power | Lemma 2, mixture inequality | Concavity of the attained value in (4) for finite mixtures and arbitrary measurable families of bounded signed priors, including atoms. See the subsequent SignedMixture and measurable-mixture sections. |
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
 | Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is proved in `conditional_finite_task_regrouping`; exact hidden-shift population assignment and variable-workload slot aggregation are also proved as separate modules. Their connection to the complete sorting policy remains. |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Substantial partial formalization. Upper bound from actual characteristic-cell population laws and their disintegrated joint priors/posteriors, exact heterogeneous rank-cell implementation and hidden-shift population laws, measurable posted-floor maximizers and all-optimal-response shifted payoff, and sorting objective concavity and attainment are verified. Remaining: general measurable supplier maximizer existence, a unified policy-value/supremum theorem with the exact paper quantifiers and explicit task-copy bookkeeping (see final status below). |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Theorem 1(i)–(iii) and equation (8) verified for exact characteristic-population policies, including arbitrary measurable SP maximizers, an attaining policy, and the guaranteed-value supremum. The explicit individual-copy matching bridge remains (see final status below). |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -706,7 +706,7 @@ bound used in Appendix A and Supplement S2 of the public CP PDF
   compact selector. This is a component of, not yet a proof of, the
   general compact-menu supplier best-response result.
 
-Theorem 1 status: the actual policy upper bound and the rank-policy lower
+Previous checkpoint (28 December morning): the actual policy upper bound and the rank-policy lower
 construction and its economic payoff are now linked to the sorting
 through the actual heterogeneous characteristic and conditional laws.
 The precise remaining steps are general measurable maximizing supplier
@@ -719,3 +719,53 @@ if requiring an explicit individual physical-copy matching. No claim
 is made that every arbitrary policy already has a measurable optimal
 response, nor that Theorem 1 is a completed end-to-end Lean declaration.
 No manuscript PDF has been modified.
+
+### Countervailing Power: measurable SP and the population-level firm theorem
+
+- **USCIntegral:** `usc_lipschitz_majorants` constructs continuous
+  distance-penalized upper approximations to a bounded USC objective on
+  a compact metric space. `usc_probability_integral` proves joint
+  upper semicontinuity when both the probability measure (weak topology)
+  and the compact decision vary. The proof uses dominated convergence,
+  not a finite action or finite support restriction.
+- **CompactMenus:** compact nonempty contract sets have a closed
+  membership graph and continuous indirect utility. A jointly Borel
+  utility-maximizing contract can be selected to maximize its payment
+  among utility maximizers; the selected payment is jointly USC.
+- **CellSellerExistence:** `signed_menu_dominated` shows that closing
+  the nonnegative-payment outcomes of an arbitrary IC/IR direct menu
+  with the outside option weakly dominates its profit pointwise,
+  including at atom types. `measurable_cell_seller` proves existence of
+  a jointly measurable exact maximizing SP response to **every**
+  Markov portfolio-law kernel; payments, allocations and utilities are
+  jointly measurable. The compact maximization is over continuous
+  allocation and payment choices, not a price grid. Tie selection here
+  establishes existence of an optimal SP response, not a tie-breaking
+  assumption on the guaranteed value.
+- **PolicySolutions:** `policy_from_population` derives genuine
+  workload, signal and conditional-value kernels from any conserving
+  characteristic population with standard Borel signals.
+  `sortValue_prior_independent` proves that the objective is independent
+  of versions of the disintegrated priors. `policy_solution_exists`
+  and `policy_upper_fixed` establish nonvacuity and the upper bound
+  against all measurable SP maximizers. `policy_rank_attainment`
+  constructs actual policies for each feasible sorting with a chosen
+  exact optimizing response for all shifts, and the specified
+  payoff for **every** maximizing response at positive shifts. Its
+  witness includes exact full characteristic-cell conservation for
+  every hidden seed and the workload/portfolio law for every fixed
+  office label. `population_firm_optimum` combines the existence of a
+  maximal sorting, the upper bound for arbitrary signal spaces, an
+  attaining policy/response, and nonvacuous policies guaranteeing
+  arbitrarily close to the optimal value against all SP maximizers.
+  Together with `sorting_value_output_gap`, this verifies Theorem 1(i)--(iii)
+  and equation (8) in the exact characteristic-population formulation
+  of the public CP PDF (p. 12, Appendix A and Supplement S2).
+  Scope: the measure-valued population model counts and conserves all
+  active slots and their characteristic masses exactly, including the
+  full joint law in every hidden-seed realization. It does not separately
+  construct an injective matching to a pre-labelled continuum of
+  individual identical task copies (the unused third label in S2).
+  Therefore the literal individual-copy implementation remains an
+  additional modeling/implementation bridge, not a proved bijection.
+  No change to the paper, no numerical example, no new axioms.
