@@ -1,8 +1,8 @@
-"""Tables 1, 2 and S1 for the one-large-two-small version of Example 1.
+"""Tables 1, 2 and S1 for Example 1 (one complex and two simple requests).
 
-Full information: the developer's revenue-maximizing menu by linear programming, ties broken for the firm.
+Full information: the supplier's revenue-maximizing menu by linear programming, ties broken for the firm.
 Scores: concentrated grouping gives Y - R (Theorem 1); other groupings give an upper bound,
-potential output less the largest of the single-service prices of separate values, the total, and large alone plus the small pair.
+potential output less the largest of the single-input prices of separate values, the total, and complex alone plus the simple pair.
 Run: python3 example1_large_small_table.py
 """
 import math, itertools, numpy as np
@@ -51,7 +51,7 @@ def vectors(title,law):
             V.append([vl(l),vs(n==2),vs(n==2)]);P.append(p)
     return np.array(V),np.array(P)
 def dev_lp(X,P,*,deterministic=False):
-    """developer's revenue-max mechanism vs posterior vectors X (K x 3) with probs P; favorable selection.
+    """supplier's revenue-max mechanism vs posterior vectors X (K x 3) with probs P; favorable selection.
     returns revenue, expected served value"""
     K,k=X.shape; nv=K*(k+1)
     qi=lambda t,j:t*(k+1)+j; ti=lambda t:t*(k+1)+k
@@ -116,7 +116,7 @@ def upper_entry(value):
     """Round an upper bound upward, preserving exact thousandths."""
     return Decimal(str(value)).quantize(Decimal('0.001'), rounding=ROUND_CEILING)
 
-# Central purchasing captures the base return only. Table 1 reports
+# Central purchasing captures the base return only. Table 2 reports
 # this benchmark and four selected rows of Table S1.
 central = sum(w * A[t] * (mq(eff(ML)[j]) + mq(eff(MS)[j]))
               for j, (t, w) in enumerate((('sen', SEN), ('jun', 1-SEN))))
@@ -151,7 +151,7 @@ def score_mass(x, scale, steps):
 
 
 def independent_bundle(sorting, steps=100000):
-    """Independent tasks and independent single-service experiments by title."""
+    """Independent tasks and independent single-input experiments by title."""
     from scipy.signal import fftconvolve
     lower = separate = error = 0.
     for j, title in enumerate(('sen', 'jun')):

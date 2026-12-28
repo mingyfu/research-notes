@@ -1,8 +1,8 @@
 """Figures 2 and 3.
-single_service.pdf (Section 3.1): a junior representative's small customer in Example 1.
+single_service.pdf (Section 3.1): a junior representative's simple request in Example 1.
   Full information: values 0.5 (serious, share 1/3) and 0.1 (casual).
-  Score: capped equal-revenue law with floor 0.1, mean 7/30, cap 0.1*exp(4/3).
-sorting.pdf (Section 4.2): left, payoff a[m - s r(m)] for a = 1, 2 at s = 1 (ideal share 2/e, pool share 0.85);
+  Score: truncated equal-revenue distribution with lowest value 0.1, mean 7/30 and highest value 0.1*exp(4/3).
+sorting.pdf (Section 4.3): left, payoff a[m - s r(m)] for a = 1, 2 at s = 1 (ideal share 2/e, pool share 0.85);
   middle, ideal share (1+s)e^{-s}; right, optimal shares at m = 0.85, productivity uniform on [1, 2].
 """
 from pathlib import Path
@@ -31,8 +31,8 @@ def single_service():
     full = np.where(p <= lo, 1.0, np.where(p <= hi, 1/3, 0.0))
     score = np.where(p <= lo, 1.0, np.where(p <= cap, lo/p, 0.0))
     fig, (l, r) = plt.subplots(1, 2, figsize=(8.8, 3.0), layout="constrained")
-    for ax, y, ttl, ylab in [(l, (full, score), "Share of representatives who buy", "Share buying at price $p$"),
-                             (r, (p*full, p*score), "Developer's revenue", "Revenue $p\\times$share")]:
+    for ax, y, ttl, ylab in [(l, (full, score), "Demand for the refinement", "Share buying at price $p$"),
+                             (r, (p*full, p*score), "Supplier's revenue", "Revenue $p\\times$share")]:
         ax.plot(p, y[0], color=GREY, lw=1.8, ls="--", label="Full information")
         ax.plot(p, y[1], color=TEAL, lw=2, label="Score")
         ax.set(xlabel="Price $p$", ylabel=ylab, title=ttl, xlim=(0, 0.6))
@@ -43,7 +43,7 @@ def single_service():
     r.set_ylim(0, 0.2); l.set_ylim(0, 1.05)
     l.legend(loc="upper right", fontsize=9)
     fig.savefig(OUT / "single_service.pdf"); plt.close(fig)
-    print("cap", cap)
+    print("highest value", cap)
 
 def r_binary(m):
     if m <= 0: return 0.0
@@ -75,7 +75,7 @@ def sorting():
     crit = brentq(lambda x: m_hat(x) - POOL, 1e-9, 1)
     mid.scatter([crit], [POOL], color=ORANGE, s=25, zorder=5)
     mid.text(.60, .955, "Sorting reverses", size=9, color=GREY); mid.text(.08, .775, "No reversal", size=9, color=GREY)
-    mid.set(xlabel="Service share $s$", ylabel=r"Ideal share $\hat m$", xlim=(0, 1), ylim=(.70, 1),
+    mid.set(xlabel="Input share $s$", ylabel=r"Ideal share $\hat m$", xlim=(0, 1), ylim=(.70, 1),
             title=r"Ideal share $\hat m=(1+s)e^{-s}$")
     nodes, w = np.polynomial.legendre.leggauss(400); aq, w = 1.5 + 0.5*nodes, 0.5*w
     ag = np.linspace(1, 2, 501)

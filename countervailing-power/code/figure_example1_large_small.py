@@ -1,8 +1,8 @@
-"""Figure 1 for the one-large-two-small version of Example 1.
+"""Figure 1: sorting and grouping in Example 1, with one complex and two simple requests.
 
 Rows: sortings (unsorted, partial, efficient). Columns: groupings (spread evenly,
-independent, concentrated). Each representative follows one large customer (order
-twice as large; bottom cell) and two small customers (upper cells). Senior
+independent, concentrated). Each representative handles one complex request (order
+twice as large; bottom cell) and two simple requests (upper cells). Senior
 representatives fill a quarter of each panel and junior representatives the rest.
 
 Writes ../figures/example1_sorting_grouping_large_small.png relative to this file,
@@ -20,11 +20,11 @@ from matplotlib.patches import Patch, Rectangle
 from scipy.optimize import brentq, linprog, minimize_scalar
 
 # ---- example parameters (paper units) ----
-S = 0.5                 # share of potential output that the assistant adds
+S = 0.5                 # share of potential output that refinement adds
 THETA_C = 0.2           # casual customer relative to serious
 A_SEN, A_JUN = 4.0, 1.0 # productivity
 SEN_SHARE = 0.25        # senior representatives' share of all representatives
-M_LARGE, M_SMALL = 1/3, 1/2   # serious shares among large and small customers
+M_LARGE, M_SMALL = 1/3, 1/2   # shares of complex and simple requests from serious customers
 
 
 def mean_quality(x):
@@ -32,7 +32,7 @@ def mean_quality(x):
 
 
 def floor(x):
-    """Floor of the capped equal-revenue posterior law for a two-point prior with serious share x."""
+    """Lowest value of the truncated equal-revenue distribution of posterior means for a two-point prior with serious share x."""
     m = mean_quality(x)
     if x <= 1e-12:
         return THETA_C
@@ -44,7 +44,7 @@ def floor(x):
 
 
 def optimal_sorting(m):
-    """Serious shares (senior, junior) that maximise output less payments for one customer size."""
+    """Serious shares (senior, junior) that maximise output less payments for one kind of request."""
     def firm(xs):
         xj = (m - SEN_SHARE * xs) / (1 - SEN_SHARE)
         if xj < 0 or xj > 1:
@@ -71,7 +71,7 @@ SORTINGS = {
     "efficient": {"L": efficient_sorting(M_LARGE), "S": efficient_sorting(M_SMALL)},
 }
 
-# a representative's pattern: (large customer serious?, number of serious small customers)
+# a representative's pattern: (complex request from a serious customer?, number of simple requests from serious customers)
 PATTERNS = [(l, n) for l in (0, 1) for n in (0, 1, 2)]
 
 
@@ -79,14 +79,14 @@ def grouping_law(x_large, x_small, grouping):
     if grouping == "Independent":
         b = {2: x_small ** 2, 1: 2 * x_small * (1 - x_small), 0: (1 - x_small) ** 2}
         return {(l, n): (x_large if l else 1 - x_large) * b[n] for l, n in PATTERNS}
-    if grouping == "Concentrated":   # all customers drawn on a common rank
+    if grouping == "Concentrated":   # all requests drawn on a common score
         out = {p: 0.0 for p in PATTERNS}
         cuts = sorted({0.0, x_large, x_small, 1.0})
         for lo, hi in zip(cuts[:-1], cuts[1:]):
             u = 0.5 * (lo + hi)
             out[(int(u < x_large), 2 * int(u < x_small))] += hi - lo
         return out
-    # spread evenly: minimise the variance of serious order value (large customer counts 2)
+    # spread evenly: minimise the variance of serious order value (complex request counts 2)
     res = linprog([(2 * l + n) ** 2 for l, n in PATTERNS],
                   A_eq=[[1] * 6, [l for l, n in PATTERNS], [n for l, n in PATTERNS]],
                   b_eq=[1, x_large, 2 * x_small], bounds=[(0, 1)] * 6, method="highs")
@@ -100,7 +100,7 @@ plt.rcParams.update({"font.size": 9, "axes.titlesize": 9, "legend.fontsize": 8,
 from plot_style import (BLUE_FILL, BLUE_LIGHT, YELLOW_FILL, YELLOW_LIGHT,
                         INK, MUTED, RULE, ink_rc, sans_rc)
 plt.rcParams.update({**ink_rc(), **sans_rc()})
-# Large customers blue, small customers straw yellow; light shades mark casual customers.
+# Complex requests blue, simple requests straw yellow; light shades mark casual customers.
 # STRONG uses the palette's darker blue (text colour 1) and ochre (line colour 2) for serious
 # customers, so serious and casual stay apart in greyscale; False uses the plain fill shades.
 STRONG = False
@@ -153,16 +153,16 @@ for i, (key, name, shares) in enumerate(ROWS):
             ax.text(X0["jun"] + W["jun"] / 2, -0.08, "Junior", ha="center", va="top", fontsize=8)
     b = axs[i, 0].get_position()
     fig.text(0.01, b.y0 + 0.80 * b.height, name, ha="left", va="center")
-    fig.text(0.01, b.y0 + 0.47 * b.height, "Large " + shares[0], ha="left", va="center", color=MUTED, fontsize=7)
-    fig.text(0.01, b.y0 + 0.20 * b.height, "Small " + shares[1], ha="left", va="center", color=MUTED, fontsize=7)
+    fig.text(0.01, b.y0 + 0.47 * b.height, "Complex " + shares[0], ha="left", va="center", color=MUTED, fontsize=7)
+    fig.text(0.01, b.y0 + 0.20 * b.height, "Simple " + shares[1], ha="left", va="center", color=MUTED, fontsize=7)
 fig.text(0.01, 0.975, "Sorting", ha="left", va="top", fontweight="bold")
 cx = (axs[0, 0].get_position().x0 + axs[0, 2].get_position().x1) / 2
 fig.text(cx, 0.975, "Grouping", ha="center", va="top", fontweight="bold")
-handles = [Patch(facecolor=DARK_L, edgecolor=EDGE, lw=0.4, label="Large customer, serious"),
-           Patch(facecolor=DARK_S, edgecolor=EDGE, lw=0.4, label="Small customer, serious"),
-           Patch(facecolor=LIGHT_L, edgecolor=EDGE, lw=0.4, label="Large customer, casual"),
-           Patch(facecolor=LIGHT_S, edgecolor=EDGE, lw=0.4, label="Small customer, casual")]
-fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(cx, 0.0), ncol=2,
+handles = [Patch(facecolor=DARK_L, edgecolor=EDGE, lw=0.4, label="Complex, serious customer"),
+           Patch(facecolor=DARK_S, edgecolor=EDGE, lw=0.4, label="Simple, serious customer"),
+           Patch(facecolor=LIGHT_L, edgecolor=EDGE, lw=0.4, label="Complex, casual customer"),
+           Patch(facecolor=LIGHT_S, edgecolor=EDGE, lw=0.4, label="Simple, casual customer")]
+fig.legend(handles=handles, loc="lower right", bbox_to_anchor=(0.995, 0.0), ncol=2,
            handlelength=1.0, handletextpad=0.4, columnspacing=1.0, borderaxespad=0.1)
 
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else \
