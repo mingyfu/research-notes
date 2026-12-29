@@ -41,11 +41,13 @@ theorem twoStage_uniform_law (D : Kernel Z W) [IsMarkovKernel D]
 
 /-- The two shifts are jointly measurable; for fixed seeds, labels in
 the circle product reproduce the exact workload/portfolio row measure. -/
-theorem twoStage_population (D : Kernel Z W) [IsMarkovKernel D]
+theorem twoStage_population_shift (D : Kernel Z W) [IsMarkovKernel D]
     (P : Kernel (Z × W) V) [IsMarkovKernel P]
     [StandardBorelSpace W] [Nonempty W] [StandardBorelSpace V] [Nonempty V] :
     ∃ assign : Z × (UnitAddCircle × UnitAddCircle) ×
         (UnitAddCircle × UnitAddCircle) → W × V, Measurable assign ∧
+      (∀ z labels seeds, assign (z,labels,seeds) =
+        assign (z,(labels.1+seeds.1,labels.2+seeds.2),(0,0))) ∧
       (∀ z seeds, ((volume : Measure UnitAddCircle).prod volume).map
         (fun labels => assign (z,labels,seeds)) = (D ⊗ₖ P) z) ∧
       (∀ z labels, ((volume : Measure UnitAddCircle).prod volume).map
@@ -65,7 +67,9 @@ theorem twoStage_population (D : Kernel Z W) [IsMarkovKernel D]
     exact ht.comp ((measurable_fst.prodMk hd0).prodMk
       (circleRank_measurable.comp
         ((measurable_snd.comp measurable_snd.fst).add (measurable_snd.comp measurable_snd.snd))))
-  refine ⟨assign,hme,?_,?_⟩
+  refine ⟨assign,hme,?_,?_,?_⟩
+  · intro z labels seeds
+    simp [assign]
   · intro z seeds
     let g₀ := fun l : UnitAddCircle => circleRank (l + seeds.1)
     let g₁ := fun l : UnitAddCircle => circleRank (l + seeds.2)
@@ -94,6 +98,20 @@ theorem twoStage_population (D : Kernel Z W) [IsMarkovKernel D]
       (shiftedSeed_rank labels.1).measurable (shiftedSeed_rank labels.2).measurable,
       (shiftedSeed_rank labels.1).map_eq, (shiftedSeed_rank labels.2).map_eq]
     exact twoStage_uniform_law D P d hd t ht hD hP z
+
+/-- The original population statement follows by forgetting the shift
+factorization; the strengthened version retains it for task-copy transport. -/
+theorem twoStage_population (D : Kernel Z W) [IsMarkovKernel D]
+    (P : Kernel (Z × W) V) [IsMarkovKernel P]
+    [StandardBorelSpace W] [Nonempty W] [StandardBorelSpace V] [Nonempty V] :
+    ∃ assign : Z × (UnitAddCircle × UnitAddCircle) ×
+        (UnitAddCircle × UnitAddCircle) → W × V, Measurable assign ∧
+      (∀ z seeds, ((volume : Measure UnitAddCircle).prod volume).map
+        (fun labels => assign (z,labels,seeds)) = (D ⊗ₖ P) z) ∧
+      (∀ z labels, ((volume : Measure UnitAddCircle).prod volume).map
+        (fun seeds => assign (z,labels,seeds)) = (D ⊗ₖ P) z) := by
+  obtain ⟨a,ha,_,hpop,hlabel⟩ := twoStage_population_shift D P
+  exact ⟨a,ha,hpop,hlabel⟩
 
 /-- Attaching the public cell to the rank and portfolio preserves the full
 joint law used by the active-slot regrouping theorem. -/

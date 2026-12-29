@@ -90,3 +90,9 @@ import ResearchNotes.USCIntegral
 import ResearchNotes.CompactMenus
 import ResearchNotes.CellSellerExistence
 import ResearchNotes.PolicySolutions
+import ResearchNotes.AtomlessRank
+import ResearchNotes.CopyLabels
+import ResearchNotes.SlotCopyPolicy
+import ResearchNotes.PayoffDuality
+import ResearchNotes.CellToleranceDuality
+import ResearchNotes.AggregateTolerance

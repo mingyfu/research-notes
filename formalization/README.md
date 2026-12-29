@@ -8,6 +8,23 @@ now distinguish instruments, not information settings. The common-rank
 result was checked against Lemma A.2 in the Countervailing Power PDF at the
 same `0a85b6b` commit (PDF blob `31ec364`).
 
+**Current Countervailing Power snapshot:** [28 December 2026, main
+`c5add25`](https://github.com/mingyfu/research-notes/blob/c5add25ddf05d10eb91cf44492540e27d4247a3f/countervailing-power/countervailing_power.pdf)
+(PDF blob `b7ca8a8f95dc61a4aeb5835d109a84d73ce96136`). The revised
+Theorem 1 is the same economic value result, and its full three-part
+statement is now **Theorem A.5(i)--(iii)** (pp. 26--28); equation (8) is
+unchanged. Earlier checkpoints below retain their numbering from the
+older manuscript. The revised main Lemma 1 is the nonnegative-input
+result, the signed extension is Lemma A.3, the common-rank lemma is A.2,
+and regrouping is A.4. Separate pricing is now Proposition 2; the
+central purchasing comparison is Proposition 1. The output-sacrifice
+result is now Proposition 3 and the gains/losses comparison is
+Corollary 1; two and many qualities are Propositions 4 and 5. These
+comparative-statics propositions have not all been separately formalized.
+The new exact approximate-menu value and sharp loss bound in S5.1--S5.2
+are new targets; the old exact-optimizer theorem does not prove them.
+Distributive Power's PDF is unchanged.
+
 The project pins Lean and Mathlib to v4.28.1. From this directory:
 
 ```sh
@@ -769,3 +786,65 @@ No manuscript PDF has been modified.
   Therefore the literal individual-copy implementation remains an
   additional modeling/implementation bridge, not a proved bijection.
   No change to the paper, no numerical example, no new axioms.
+
+### 29 December morning: physical copy labels and aggregate tolerance duality
+
+- **AtomlessRank:** `kernel_cdf_joint_measurable` proves joint Borel
+  measurability of the CDF by rational upper cuts. `atomless_cdf_quantile`
+  excludes a positive-length flat quantile interval by the exact
+  quantile law and singleton mass zero. `atomless_rank_inverse` gives
+  the uniform pushforward and almost-everywhere inverse, without a
+  separate continuity assumption. `standardBorel_atomless_rank` lifts
+  this through a measurable real embedding to atomless conditional
+  kernels on standard Borel spaces.
+- **CopyLabels:** `conditional_copy_labels` makes any conditional
+  slot law atomless by adding an independent spare uniform label,
+  even if the original slot law is atomic. `physical_copy_map`
+  disintegrates the graph of the actual characteristic function,
+  codes the entire slot-plus-spare-label, and pushes the finite
+  population to its exact characteristic-times-uniform copy law.
+  The decoder recovers the original labelled slot almost everywhere.
+  `transported_copy_map` uses one disintegration and jointly measurable
+  transport by the hidden seed; it does not need a jointly selected
+  disintegration for each seed.
+- **ExactPopulation / DependentPopulation / PolicySolutions:** the
+  strengthened hidden-shift witness explicitly factors the assignment
+  through the two office-label rotations; this is now retained by
+  `policyExactPopulation` for the actual rank-policy construction.
+- **SlotCopyPolicy:** `taggedSlotMeasure` represents every actual
+  active slot of a category (workload and within-category slot have
+  distinct tags), then `taggedSlot_transport` preserves the full
+  measure under the concrete two rotations. The characteristic marginal
+  is exactly the original population sorting's task marginal.
+  `policy_physical_copy_implementation` attaches the copy assignment
+  to the same policy witness as `population_firm_optimum`, for every
+  category and every fixed hidden seed, including zero-mass categories.
+  The constructed assignment is jointly measurable, exactly consumes
+  the prescribed task characteristic-times-uniform copy population,
+  and has a measurable left inverse almost everywhere (hence is
+  injective on a full-measure subset for each seed). This resolves the
+  physical-copy implementation bridge **modulo null sets**, consistent
+  with the measure-valued population model and the unused third label
+  in Supplement S2 (revised pp. 47--48). It does not prove a pointwise
+  bijection including arbitrary null-copy labels, nor simultaneous
+  pointwise injectivity for every seed on a common full-measure set.
+  Together with the previous economic optimum, this verifies the revised
+  Theorem 1 / Theorem A.5 and (8) in the continuum model up to null sets.
+- **PayoffDuality / CellToleranceDuality / AggregateTolerance:** exact
+  one-constraint duality over convex attainable (nonnegative revenue
+  shortfall, nonnegative buyer surplus) pairs. Strict feasibility
+  comes from an exact optimal menu. No closure, compactness, or
+  attainment of the adversarial surplus infimum is required. The
+  direct IC/IR cell menus and jointly measurable integrable families
+  are closed under actual pointwise mixing, with affine payoffs.
+  `aggregate_best_admissible` constructs an admissible jointly
+  measurable exact maximizing family, and `aggregate_tolerance_tau`
+  proves the fixed-policy identity in (S2) with strictly positive
+  multipliers reparametrized by one common tilt `tau`. Shortfall is
+  integrated across the entire population before imposing the tolerance.
+  This is the duality component of **Theorem S5.1**, not its full
+  tilted-law value characterization. The optimization over information
+  policies, tilted-law contraction/implementation, and S5.2 sharp loss
+  asymptotic remain unverified.
+
+No numerical examples were formalized or manuscript files edited.

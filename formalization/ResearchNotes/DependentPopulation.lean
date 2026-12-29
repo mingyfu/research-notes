@@ -61,13 +61,15 @@ local notation "λU" => populationLabelLaw
 office law for each fixed label. Workloads contain only their active slots.
 The assumption on task-copy divisibility is represented by preservation
 of the characteristic measure in each realization. -/
-theorem dependent_exact_population (G : Measure Z) [IsFiniteMeasure G]
+theorem dependent_exact_population_shift (G : Measure Z) [IsFiniteMeasure G]
     (l : W → FiniteMeasure Z) (D : Kernel Z W) [IsMarkovKernel D]
     (hDr : ∀ w, G.withDensity (fun z => D z {w}) = (l w : Measure Z))
     (J : ∀ w, Kernel (Z × ℝ) (T w)) [∀ w, IsMarkovKernel (J w)] :
     ∃ P : Kernel Z VEC, ∃ hP : IsMarkovKernel P,
       (∀ w, P.map (fun p => p w) = Kernel.const Z uniformUnit ⊗ₖ J w) ∧
       ∃ a : Z × U × U → W × VEC, Measurable a ∧
+        (∀ z labels seeds, a (z,labels,seeds) =
+          a (z,(labels.1+seeds.1,labels.2+seeds.2),(0,0))) ∧
         (∀ z labels, λU.map (fun seeds => a (z,labels,seeds)) =
           (D ⊗ₖ P.comap Prod.fst measurable_fst) z) ∧
         ∀ seeds w, ((G.prod λU).restrict {p | (a (p.1,p.2,seeds)).1 = w}).map
@@ -80,8 +82,8 @@ theorem dependent_exact_population (G : Measure Z) [IsFiniteMeasure G]
   letI := hP
   let P' : Kernel (Z × W) VEC := P.comap Prod.fst measurable_fst
   letI : IsFiniteMeasure populationLabelLaw := by unfold populationLabelLaw; infer_instance
-  obtain ⟨a,ha,hpop,hlabel⟩ := twoStage_population D P'
-  refine ⟨P,hP,hproj,a,ha,hlabel,?_⟩
+  obtain ⟨a,ha,hshift,hpop,hlabel⟩ := twoStage_population_shift D P'
+  refine ⟨P,hP,hproj,a,ha,hshift,hlabel,?_⟩
   intro seeds w
   let g := fun p : Z × U => ((p.1,(a (p.1,p.2,seeds)).1),(a (p.1,p.2,seeds)).2)
   have hm : Measurable (fun p : Z × U => a (p.1,p.2,seeds)) :=
@@ -119,6 +121,23 @@ theorem dependent_exact_population (G : Measure Z) [IsFiniteMeasure G]
   change (((G.prod λU).restrict {p | (a (p.1,p.2,seeds)).1 = w}).map
       ((fun p => ((p.1,(p.2 w).1),(p.2 w).2)) ∘ (fun p => (p.1.1,p.2)) ∘ g)) = _
   rw [← Measure.map_map hf ((measurable_fst.fst.prodMk measurable_snd).comp hg),h,he]
+
+/-- Forgetting the shift factorization recovers the original witness. -/
+theorem dependent_exact_population (G : Measure Z) [IsFiniteMeasure G]
+    (l : W → FiniteMeasure Z) (D : Kernel Z W) [IsMarkovKernel D]
+    (hDr : ∀ w, G.withDensity (fun z => D z {w}) = (l w : Measure Z))
+    (J : ∀ w, Kernel (Z × ℝ) (T w)) [∀ w, IsMarkovKernel (J w)] :
+    ∃ P : Kernel Z VEC, ∃ hP : IsMarkovKernel P,
+      (∀ w, P.map (fun p => p w) = Kernel.const Z uniformUnit ⊗ₖ J w) ∧
+      ∃ a : Z × U × U → W × VEC, Measurable a ∧
+        (∀ z labels, λU.map (fun seeds => a (z,labels,seeds)) =
+          (D ⊗ₖ P.comap Prod.fst measurable_fst) z) ∧
+        ∀ seeds w, ((G.prod λU).restrict {p | (a (p.1,p.2,seeds)).1 = w}).map
+          (fun p => ((p.1,((a (p.1,p.2,seeds)).2 w).1),((a (p.1,p.2,seeds)).2 w).2)) =
+          ((l w : Measure Z).prod uniformUnit) ⊗ₘ J w := by
+  obtain ⟨P,hP,hproj,a,ha,_,hlabel,hpop⟩ := dependent_exact_population_shift d G l D hDr J
+  exact ⟨P,hP,hproj,a,ha,hlabel,hpop⟩
+
 
 end
 end ResearchNotes.CountervailingPower

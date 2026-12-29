@@ -128,6 +128,8 @@ the paper is not part of this measure-level representation. -/
 def policyExactPopulation (P : CellPolicy (L:=L) (H:=H) d ℝ G Gd task v) : Prop :=
   ∃ Q : Kernel Z (RankVectors Θ d), ∃ hQ : IsMarkovKernel Q,
     ∃ a : Z × Labels × Labels → W × RankVectors Θ d, Measurable a ∧
+      (∀ z labels seeds, a (z,labels,seeds) =
+        a (z,(labels.1+seeds.1,labels.2+seeds.2),(0,0))) ∧
       (∀ z labels, populationLabelLaw.map (fun seeds => a (z,labels,seeds)) =
         (P.D ⊗ₖ Q.comap Prod.fst measurable_fst) z) ∧
       ∀ seeds w, (((G : Measure Z).prod populationLabelLaw).restrict
@@ -189,8 +191,8 @@ theorem policy_rank_attainment [StandardBorelSpace W] (hL : L ≤ 0) (hH : 0 ≤
       intro w
       rw [hl,Measure.compProd_const,rankCellValueLaw_of_kernel] }
   refine ⟨P,hl,hγ,?_,?_,?_⟩
-  · obtain ⟨Q,hQ,hproj,a,ha,hlaw,hex⟩ := dependent_exact_population d (G : Measure Z) l D hDr J
-    exact ⟨Q,hQ,a,ha,hlaw,hex⟩
+  · obtain ⟨Q,hQ,hproj,a,ha,hshift,hlaw,hex⟩ := dependent_exact_population_shift d (G : Measure Z) l D hDr J
+    exact ⟨Q,hQ,a,ha,hshift,hlaw,hex⟩
   · let m : Menus := fun w z => sortingFloorMenu hL hH e d (fun i => s i z) w
     have hh := actual_rank_floor d hL hH e G l D hDr v s hsm J hmean F' hs
       (∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z)))
