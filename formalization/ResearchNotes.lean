@@ -96,3 +96,6 @@ import ResearchNotes.SlotCopyPolicy
 import ResearchNotes.PayoffDuality
 import ResearchNotes.CellToleranceDuality
 import ResearchNotes.AggregateTolerance
+import ResearchNotes.CentralPurchasing
+import ResearchNotes.SecureKernel
+import ResearchNotes.PayoffOuter

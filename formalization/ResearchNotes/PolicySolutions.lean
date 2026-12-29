@@ -1,3 +1,4 @@
+import ResearchNotes.CentralPurchasing
 import ResearchNotes.CellSellerExistence
 import ResearchNotes.DependentPopulation
 import ResearchNotes.SortingAttainment
@@ -141,14 +142,16 @@ def policyExactPopulation (P : CellPolicy (L:=L) (H:=H) d ℝ G Gd task v) : Pro
 response for every shift and the identical payoff for all responses at
 positive shifts. The policy's actual characteristic population, workload
 and posterior kernels are part of the witness. -/
-theorem policy_rank_attainment [StandardBorelSpace W] (hL : L ≤ 0) (hH : 0 ≤ H) (e : E)
+theorem policy_rank_attainment_with_prices [StandardBorelSpace W] (hL : L ≤ 0) (hH : 0 ≤ H) (e : E)
     (l : W → FM Z) (γ : ∀ i, FM (Θ i × Z)) (hf : SortFeasible d G Gd task l γ)
     (F : Cat → Kernel Z I) [∀ i, IsMarkovKernel (F i)] (hF : SortPrior d v l γ F)
     (base : ∀ i, C(Θ i × Z,ℝ)) :
     ∃ P : CellPolicy (L:=L) (H:=H) d ℝ G Gd task v,
       populationWorkload d P.ν = l ∧ populationSorting d P.ν = γ ∧
       policyExactPopulation d P ∧
-      (∃ m : Menus, policySolution d P m ∧
+      (∃ a : Cat → Z → ℝ, (∀ i, Measurable (a i)) ∧
+        ∃ m : Menus, (∀ w z, m w z = cellPostedMenu (fun j : ActiveSlots d w => a j.1 z)) ∧
+        policySolution d P m ∧
         policyPayoff d P base m =
           (∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z))) +
           (1-e.1)*(∑ i, ∫ z, scalarValue (rowLaw (F i) z) ∂(loadMeasure d l i : Measure Z))) ∧
@@ -196,7 +199,12 @@ theorem policy_rank_attainment [StandardBorelSpace W] (hL : L ≤ 0) (hH : 0 ≤
   · let m : Menus := fun w z => sortingFloorMenu hL hH e d (fun i => s i z) w
     have hh := actual_rank_floor d hL hH e G l D hDr v s hsm J hmean F' hs
       (∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z)))
-    refine ⟨m,⟨hh.1,hh.2.1⟩,?_⟩
+    let a : Cat → Z → ℝ := fun i z => shiftedFloor hL hH e (s i z)
+    have ha (i : Cat) : Measurable (a i) := by
+      unfold a shiftedFloor
+      exact (measurable_const.mul (shapeFloor_continuous.measurable.comp (hsm i))).add
+        (measurable_const.mul ((shapeMean_continuous hL hH).measurable.comp (hsm i)))
+    refine ⟨a,ha,m,fun w z => rfl,⟨hh.1,hh.2.1⟩,?_⟩
     unfold policyPayoff
     change (∑ i, ∫ t, base i t ∂(populationSorting d (rankCellPopulation d l J) i : Measure (Θ i × Z))) + _ = _
     rw [hγ]
@@ -210,6 +218,71 @@ theorem policy_rank_attainment [StandardBorelSpace W] (hL : L ≤ 0) (hH : 0 ≤
     rw [hγ]
     rw [← hval,← rank_weighted_value d hLH G l hf.1 D hshares F']
     exact hh
+
+theorem policy_rank_attainment [StandardBorelSpace W] (hL : L ≤ 0) (hH : 0 ≤ H) (e : E)
+    (l : W → FM Z) (γ : ∀ i, FM (Θ i × Z)) (hf : SortFeasible d G Gd task l γ)
+    (F : Cat → Kernel Z I) [∀ i, IsMarkovKernel (F i)] (hF : SortPrior d v l γ F)
+    (base : ∀ i, C(Θ i × Z,ℝ)) :
+    ∃ P : CellPolicy (L:=L) (H:=H) d ℝ G Gd task v,
+      populationWorkload d P.ν = l ∧ populationSorting d P.ν = γ ∧
+      policyExactPopulation d P ∧
+      (∃ m : Menus, policySolution d P m ∧
+        policyPayoff d P base m =
+          (∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z))) +
+          (1-e.1)*(∑ i, ∫ z, scalarValue (rowLaw (F i) z) ∂(loadMeasure d l i : Measure Z))) ∧
+      (0 < e.1 → ∀ m : Menus, policySolution d P m →
+        policyPayoff d P base m =
+          (∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z))) +
+          (1-e.1)*(∑ i, ∫ z, scalarValue (rowLaw (F i) z) ∂(loadMeasure d l i : Measure Z))) := by
+  obtain ⟨P,hl,hγ,hpop,⟨a,ha,m,hm,hs,hpay⟩,hguar⟩ :=
+    policy_rank_attainment_with_prices d hL hH e l γ hf F hF base
+  exact ⟨P,hl,hγ,hpop,⟨m,hs,hpay⟩,hguar⟩
+
+  /-- Proposition 1 for the same characteristic sorting as the decentralized
+policy model. Transfer of a single aggregate supply bundle leaves
+headquarters the base payoff for every optimal central contract. -/
+theorem proposition1_central_purchasing
+    (γ : ∀ i, FM (Θ i × Z)) (v : ∀ i, C(Θ i × Z,I))
+    (base : ∀ i, C(Θ i × Z,ℝ)) :
+    ∃ c : CentralContract (fun i => (γ i : Measure (Θ i × Z))) (fun i t => (v i t).1),
+      c.q = centralEfficient (fun i t => (v i t).1) ∧
+      c.payment = (∑ i, ∫ t, max (v i t).1 0 ∂(γ i : Measure (Θ i × Z))) ∧
+      (∀ c' : CentralContract (fun i => (γ i : Measure (Θ i × Z))) (fun i t => (v i t).1),
+        c'.payment ≤ c.payment) ∧
+      ((∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z))) + c.utility =
+        ∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z))) ∧
+      ∀ c' : CentralContract (fun i => (γ i : Measure (Θ i × Z))) (fun i t => (v i t).1),
+        (∀ c'' : CentralContract (fun i => (γ i : Measure (Θ i × Z))) (fun i t => (v i t).1),
+          c''.payment ≤ c'.payment) →
+        (∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z))) + c'.utility =
+          ∑ i, ∫ t, base i t ∂(γ i : Measure (Θ i × Z)) := by
+  have hcont (i : Cat) : Continuous (fun t => (v i t).1) :=
+    continuous_subtype_val.comp (v i).continuous
+  obtain ⟨c,hq,hp,hmax,hu,hall⟩ := central_purchasing
+    (fun i => (γ i : Measure (Θ i × Z))) (fun i t => (v i t).1)
+    (fun i => (hcont i).measurable) (fun i =>
+      (hcont i).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
+  exact ⟨c,hq,hp,hmax,by rw [hu,add_zero],fun c' h => by rw [(hall c' h).2,add_zero]⟩
+
+/-- Revised Proposition 2: for every feasible sorting, one measurable
+category-by-public-type price schedule, independent of the workload and
+private signal, supports an optimal SP response attaining the sorting value. -/
+theorem proposition2_separate_purchasing [StandardBorelSpace W] (hL : L ≤ 0) (hH : 0 ≤ H)
+    (l : W → FM Z) (γ : ∀ i, FM (Θ i × Z)) (hf : SortFeasible d G Gd task l γ)
+    (F : Cat → Kernel Z I) [∀ i, IsMarkovKernel (F i)] (hF : SortPrior d v l γ F)
+    (base : ∀ i, C(Θ i × Z,ℝ)) :
+    ∃ P : CellPolicy (L:=L) (H:=H) d ℝ G Gd task v,
+      populationWorkload d P.ν = l ∧ populationSorting d P.ν = γ ∧
+      policyExactPopulation d P ∧
+      ∃ a : Cat → Z → ℝ, (∀ i, Measurable (a i)) ∧
+      ∃ m : Menus, (∀ w z, m w z = cellPostedMenu (fun j : ActiveSlots d w => a j.1 z)) ∧
+        policySolution d P m ∧ policyPayoff d P base m = SortValue d base l γ F := by
+  obtain ⟨P,hl,hγ,hpop,⟨a,ha,m,hm,hs,hpay⟩,_⟩ :=
+    policy_rank_attainment_with_prices d hL hH ⟨0,by simp⟩ l γ hf F hF base
+  refine ⟨P,hl,hγ,hpop,a,ha,m,hm,hs,?_⟩
+  rw [hpay]
+  unfold SortValue
+  simp [Finset.sum_add_distrib]
 
 /-- Equation (8) and Theorem 1(i)--(iii) at the level of exact
 characteristic-population policies. Every standard-Borel signal space

@@ -240,7 +240,7 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Countervailing Power | Lemma 2, mixture inequality | Concavity of the attained value in (4) for finite mixtures and arbitrary measurable families of bounded signed priors, including atoms. See the subsequent SignedMixture and measurable-mixture sections. |
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
 | Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is proved in `conditional_finite_task_regrouping`; exact hidden-shift population assignment and variable-workload slot aggregation are also proved as separate modules. Their connection to the complete sorting policy remains. |
-| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Theorem 1(i)–(iii) and equation (8) verified for exact characteristic-population policies, including arbitrary measurable SP maximizers, an attaining policy, and the guaranteed-value supremum. The explicit individual-copy matching bridge remains (see final status below). |
+| Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Theorem 1(i)–(iii) and equation (8) verified for exact characteristic-population policies, including arbitrary measurable SP maximizers, an attaining policy, and the guaranteed-value supremum. The individual-copy matching bridge is verified modulo null sets (see final status below). |
 | Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) is checked; exact equilibrium existence and the uniform all-equilibrium payoff bound for that construction remain. Other outstanding parts include fixed-matching implementation or approximation, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
@@ -848,3 +848,68 @@ No manuscript PDF has been modified.
   asymptotic remain unverified.
 
 No numerical examples were formalized or manuscript files edited.
+
+### 29 December evening: separate/central procurement and the conditional secure-profit bound
+
+The reference PDFs are still the 28 December CP version at main `c5add25`
+and the DP version at `0a85b6b`; the PDF blobs above are unchanged.
+
+- **CentralPurchasing / PolicySolutions:** `central_purchasing` and
+  `proposition1_central_purchasing` prove the revised CP Proposition 1
+  for the characteristic-population sorting. The seller's whole-firm
+  bundle permits use on every strictly positive input. Every feasible
+  allocation (including randomized/fractional use) gives no more than
+  the integral of positive values, and participation caps its price
+  by that gross value. The explicit bundle attains this cap; every
+  maximizing contract extracts the same payment and leaves zero
+  procurement surplus. Adding the actual sorting's base return gives
+  its central-purchasing payoff. The aggregate characteristic measure
+  is fixed, as in the paper; the seller need not observe individual labels.
+- **PolicySolutions:** `policy_rank_attainment_with_prices` strengthens
+  the existing fixed-sorting result to retain the actual measurable
+  category/public-type price schedule. Prices do not depend on the
+  workload or the office's private rank. The optimal SP response is
+  explicitly the direct posted-price menu, rather than merely an
+  existential optimizer. `proposition2_separate_purchasing` sets the
+  shift to zero and proves revised CP Proposition 2 at every feasible
+  sorting, with the same exact-population witness and its attained
+  `SortValue`. The separately proved physical-copy implementation
+  applies to this witness as well. The old theorem API is preserved.
+- **SecureKernel:** for an arbitrary Markov law of buyer variables
+  conditional on the seller's refined information, the conditional
+  inclusive-tail monopoly supremum equals the supremum over clipped
+  rational prices (including atoms) and is measurable. The
+  initial-information conditional law is the composition of the
+  refinement and buyer kernels. `conditionalSecure_refinement` and
+  `integratedSecure_refinement` show that additional seller information
+  cannot lower expected secure profit. `secureKernel_initial_exact`
+  derives the seller's exact lower bound from the common-a.e. buyer
+  floor and obedience inequality and interim seller best response to
+  arbitrary pure price deviations. `secureKernel_initial_bound`
+  gives the quantitative positive-tolerance bound for the same composed
+  law and arbitrary Markov quote kernels; `secureKernel_initial_sqrt`
+  gives loss at most `(H+1) * sqrt δ` for `0 ≤ δ ≤ 1`.
+  The hypotheses explicitly include integrability of actual interim
+  seller earnings and the joint-law factorization. This is the
+  conditional seller-profit part of DP Lemma 1, not yet the full
+  matching-limit lemma. It does not assume any extra ex ante
+  safe-deviation inequality, finite price support, or finite message set.
+- **PayoffOuter:** `payoff_outer_bounds` proves integrability of actual
+  traded payment and buyer payoff even when the quote distribution has
+  no finite first moment. With the E3 conditional-moment identity
+  tested against the acceptance decision, it proves `B ≥ -δ` and
+  `B+S ≤ W`. At zero tolerance these are the remaining two inequalities
+  of Lemma 1 for the actual joint law. The full weak-matching-limit
+  argument, model-specific construction of the relevant conditional
+  kernels and E3 identities, and implementation regions (Theorems 1,
+  2 and 3(d)) remain unverified.
+
+**Final sprint coverage:** CP revised main Theorem 1 / full A.5(i)--(iii),
+equation (8), Lemmas 1 and 2 and Propositions 1 and 2 are verified in the
+characteristic-population model (physical copies modulo null sets).
+CP Propositions 3--5 and Corollary 1 have not been verified in full;
+S5.1 fixed-policy duality is verified but the tilted-law characterization
+and optimization are open, as is S5.2. DP Theorem 3(a)--(c) is verified;
+Theorems 1, 2 and 3(d) remain open. This closes the scheduled two-week
+sprint, not the entire mathematical project. Numerical examples and
+experiments were excluded throughout.
