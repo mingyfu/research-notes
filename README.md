@@ -4,6 +4,7 @@
 
 Preliminary theoretical research by Mingyang Fu.
 
+- [Robust Bundling](robust-bundling/) (December 2026)
 - [Countervailing Power through Task Assignment and Information Design](countervailing-power/) (December 2026)
 - [The Distributive Power of Platforms: Matching and Information](distributive-power/) (December 2026)
 
