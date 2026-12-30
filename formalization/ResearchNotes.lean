@@ -99,3 +99,6 @@ import ResearchNotes.AggregateTolerance
 import ResearchNotes.CentralPurchasing
 import ResearchNotes.SecureKernel
 import ResearchNotes.PayoffOuter
+
+import ResearchNotes.ContinuousSecure
+import ResearchNotes.SecureFrontier

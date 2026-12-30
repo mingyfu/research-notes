@@ -54,7 +54,8 @@ lake build
 | Paper | Manuscript location | Lean coverage |
 | --- | --- | --- |
 | Countervailing Power through Task Assignment and Information Design | Section 3.1, pricing calculation before Lemma 1 | For the specified capped equal-revenue tail, including purchase at the cap, revenue is bounded above by the floor and is constant on the floor-to-cap interval. The floor price clears the market. Posterior mean preservation, the stop-loss inequalities and the one-service posted-price surplus bound are also checked. |
-| The Distributive Power of Platforms | Lemma 1, Appendix B.1 | `ResearchNotes.SecureProfit` proves the quantitative secure-profit bound and its exact-equilibrium limit on an arbitrary probability space for a **fixed seller information set**, taking buyer/seller deviation inequalities as hypotheses. `ResearchNotes.SecureGrid` combines different seller information sets for a finite quote grid under an explicit ex ante safe-deviation hypothesis. It does not yet derive that hypothesis from the full equilibrium definition or pass to unrestricted prices or matching limits. |
+| The Distributive Power of Platforms | Lemma 1, Appendix B.1 | `SecureKernel` derives the unconditional and conditional secure floor for arbitrary Markov quote laws from the interim best response and joint-a.e. floor/obedience conditions. `PayoffOuter` proves the buyer and welfare bounds with the explicit Bayes moment identity. `ContinuousSecure` verifies the continuous strict-price representation, lower semicontinuity in the actual joint law and all three weak-limit inequalities (including continuous projections). Full model-specific equilibrium/observation-law construction remains. |
+| The Distributive Power of Platforms | Lemma 2, Appendix B.1 | `SecureFrontier` verifies convexity of secure profit, the minimum at independence, the upper bound by the lower-value mean and its attainment by a deterministic matching for atomless seller marginals, and the actual attained continuous/nondecreasing/concave surplus frontier. The identification of the unique welfare-maximizing PAM coupling under strict supermodularity is not yet formalized. |
 
 `ResearchNotes.RevenueFloor` verifies the necessary direction of Lemma 1(ii):
 every posterior for a nonnegative service yields a posted-price revenue
@@ -913,3 +914,53 @@ and optimization are open, as is S5.2. DP Theorem 3(a)--(c) is verified;
 Theorems 1, 2 and 3(d) remain open. This closes the scheduled two-week
 sprint, not the entire mathematical project. Numerical examples and
 experiments were excluded throughout.
+
+### 30 December morning: continuous secure-profit tests and the actual matching frontier
+
+The remote main was checked again at `c5add25ddf05d10eb91cf44492540e27d4247a3f`;
+the CP and DP PDF blobs remain exactly the ones listed above.
+
+- **ContinuousSecure:** `finite_strict_approx` constructs a finite
+  measurable near-optimal quote rule for every bounded-price conditional
+  monopoly problem. `finite_price_continuous_approx` uses finitely many
+  compact inner approximations and Urysohn's lemma to approximate that
+  rule by a bounded continuous quote, agreeing outside arbitrarily small
+  marginal probability. `continuous_test_approx` and
+  `continuous_test_le` prove the continuous strict-price representation
+  in Appendix B.1, without assuming atomless conditional laws. Continuous
+  ramps approximate each strict-price payoff from below, including at
+  ties, proving `jointSecure_lsc` for the true disintegration of a joint
+  probability law, even with varying marginals. `jointSecure_compProd`
+  identifies it with any actual Markov factorization.
+  `initial_joint_seller_bound` connects this representation to the
+  interim equilibrium deviation and obedience inequalities; the
+  initial-information law must be the composition of the actual kernels.
+  `weak_limit_outer` and `weak_limit_outer_projected` pass buyer
+  participation, seller secure profit and joint welfare inequalities to
+  weak matching limits with vanishing equilibrium tolerance, with no
+  continuity assumption on conditional kernels. The projected version
+  keeps welfare on the original state space while the lower-value law is
+  a continuous observation projection (including an uninformed seller).
+  These are the integrated outer inequalities of Lemma 1; the stronger
+  conditional-on-price limit inequalities in Appendix B.1 and the
+  full-model E1--E4/Bayes factorization bridge are still separate targets.
+- **SecureFrontier:** `jointSecure_mix` proves convexity under genuine
+  probability-law mixtures; `independent_secure` and
+  `jointSecure_ge_floor` identify the minimum at independence, while
+  `jointSecure_le_mean`, `revealing_matching_secure`, and
+  `secure_max_attained` verify the upper bound by the lower-value mean,
+  equality for every revealing deterministic coupling, and attainment
+  for atomless seller marginals. `actual_frontier_continuous` proves
+  the attained continuous, nondecreasing and concave surplus frontier
+  on the full compact fixed-marginal matching set, including continuity
+  at the minimal feasible seller-profit budget, its lower bound by the
+  lower-value mean (when the true value dominates that lower value), and
+  saturation at the unrestricted welfare maximum. This supplies the
+  frontier optimization part of Lemma 2; the specific identification
+  of the efficient matching as PAM under strict supermodularity still
+  needs a separate rearrangement argument.
+
+No change to either paper PDF. CP coverage is unchanged. DP Theorem
+3(a)--(c) remains verified; Theorems 1, 2 and 3(d) still require their
+actual robust implementation constructions, not merely the region
+assembly and outer bounds. No numerical examples were formalized.
