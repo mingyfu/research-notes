@@ -9,7 +9,7 @@ Preliminary theoretical research by Mingyang Fu.
 - [Countervailing Power through Task Assignment and Information Design](countervailing-power/) (December 2026)
 - [The Distributive Power of Platforms: Matching and Information](distributive-power/) (December 2026)
 
-Comments are welcome, especially on the models, their interpretation, and related work. AI tools assisted with the research and writing, as stated in each paper. Some proofs are still being checked, so please contact me before relying on a result.
+Comments are welcome, especially on the models, their interpretation, and related work. AI tools assisted with the research and writing, as stated in each paper. All errors are my own. Some proofs are still being checked, so please contact me before relying on a result.
 
 ## Mathematical Essays
 
