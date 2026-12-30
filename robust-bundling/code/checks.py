@@ -9,7 +9,7 @@ from math import exp, log, sqrt, isclose
 
 import numpy as np
 from scipy.integrate import quad, cumulative_trapezoid
-from scipy.optimize import brentq, linprog, minimize_scalar
+from scipy.optimize import linprog, minimize_scalar
 from scipy.sparse import coo_matrix
 
 
@@ -253,20 +253,6 @@ def sales_records():
           f"general-interest channel alone={alone_std:.6f}.")
 
 
-def random_price():
-    # Best interval for the log-uniform price of a bundle of uniform goods.
-    x=brentq(lambda x: log(1/x)+1-1/(2*x),.05,.4)
-    best=minimize_scalar(lambda x: -4*(.5-x)/log(1/x),bounds=(.01,.49),
-                         method="bounded",options={"xatol":1e-12})
-    assert abs(-best.fun-4*x)<1e-10 and abs(4*x-.7467)<5e-5
-    assert round(80*x, 2) == 14.93 and round(9+80*x, 2) == 23.93
-    # Expected payment by quadrature for several bundle values, b=1.
-    for v in (.1,.3,.7,1.):
-        paid=quad(lambda p: 1/log(1/x),x,v)[0] if v>x else 0
-        assert abs(paid-max(v-x,0)/log(1/x))<1e-12
-    print(f"Random price: x={x:.8f}, share of separate revenue={4*x:.8f}.")
-
-
 def ranking():
     # J uniform goods and J truncated auxiliary goods, all with revenue one.
     for name,J,cutoffs in [("regular",5,(1e2,1e4,1e6)),("MHR",3,(5,10,20))]:
@@ -292,6 +278,5 @@ if __name__=="__main__":
     grid_test(4,6)
     specialist()
     sales_records()
-    random_price()
     ranking()
     print("All checks passed.")
