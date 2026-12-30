@@ -13,4 +13,4 @@ Comments are welcome, especially on the models, their interpretation, and relate
 
 ## Mathematical Essays
 
-- [The Many Lives of the Equal-Revenue Distribution](essays/equal-revenue/) — Mingyang Fu and ChatGPT (December 2026)
+- [The Many Lives of Equal Revenue](essays/equal-revenue/) — Mingyang Fu and ChatGPT (December 2026)
