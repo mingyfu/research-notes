@@ -104,3 +104,7 @@ import ResearchNotes.PayoffOuter
 
 import ResearchNotes.ContinuousSecure
 import ResearchNotes.SecureFrontier
+
+import ResearchNotes.SevenMenuBounds
+import ResearchNotes.SevenMenuLaw
+import ResearchNotes.ContinuousObedience

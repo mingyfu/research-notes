@@ -24,7 +24,7 @@ comparative-statics propositions have not all been separately formalized.
 The new exact approximate-menu value and sharp loss bound in S5.1--S5.2
 are new targets; the old exact-optimizer theorem does not prove them.
 Distributive Power's PDF is unchanged. Both public PDF blobs were rechecked
-at main revision `05d3cc213f40d271e752a953e0eb838f7ae23230` on 30 December 2026;
+at main revision `35ef3ed7933a420858eee5928be64761dfc6c498` on 31 December 2026;
 although main advanced, neither manuscript blob changed.
 
 The project pins Lean and Mathlib to v4.28.1. From this directory:
@@ -244,7 +244,7 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
 | Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is proved in `conditional_finite_task_regrouping`; exact hidden-shift population assignment and variable-workload slot aggregation are also proved as separate modules. Their connection to the complete sorting policy remains. |
 | Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Theorem 1(i)–(iii) and equation (8) verified for exact characteristic-population policies, including arbitrary measurable SP maximizers, an attaining policy, and the guaranteed-value supremum. The individual-copy matching bridge is verified modulo null sets (see final status below). |
-| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) now has an exact two-quote equilibrium and uniform approximation of every interior payoff target over all reduced exact finite-support equilibria. Diffuse/limiting offers (including multiple responses at the same price), small-error robustness and the full observation-law bridge remain. Other outstanding parts include fixed-matching implementation or approximation in the private-information cases, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
+| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) now has an exact two-quote equilibrium and uniform approximation of every interior payoff target over all reduced exact finite-support equilibria. The Appendix A.3 bounds now also apply to every limiting menu with arbitrary row probability laws and multiple responses at the same price. The finite-column weak-limit buyer-obedience step of S1.2 is verified under continuous tests with vanishing errors. Constructing such menus from approximate equilibria (including graph limits, high-quote clipping and seller optimality), small-error robustness and the full observation-law bridge remain. Other outstanding parts include fixed-matching implementation or approximation in the private-information cases, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
 | Distributive Power | Theorem 3(b), matching alone with only sellers informed | Checked for public PDF `0a85b6b`: row-wise Markov price kernels, E1–E4 (posterior-mean interval), payoffs from realized values, exact pooling witnesses and robustness of full extraction. |
@@ -305,11 +305,39 @@ have nonnegative surplus bounded by their total cell values. Seller and
 buyer payoffs therefore converge uniformly to p and (w−p)(1−f), respectively.
 `SevenParameters.fixed_prior_exact_implementation` combines exact existence
 and this uniform bound with the original prior's measurable signal rule.
-The proof applies to any finite set of real prices with unrestricted
-nonnegative deviations. It does **not** yet extend to the manuscript's
-limiting menus with diffuse offers or different response vectors at one
-price, to approximate equilibria, or to the complete original game.
-These gaps are essential for Theorem 1(a) as stated.
+The original finite proof applies to any finite set of real prices with
+unrestricted nonnegative deviations.
+
+`ResearchNotes.SevenMenuBounds` verifies the entire same comparison over
+an arbitrary measurable offer space, with a common reference measure and
+integrable row densities. Offers need not have distinct prices: deviations
+are compared to the same menu, and every price in the bounded interval has
+a copy. The proof derives exact X revenue, the main row's secure revenue,
+the two integrated high-frequency bounds and the exact large-column
+buyer surplus, including multiple different offers at the low price.
+`paper_menu_uniform_payoffs` chooses parameters uniformly over *all*
+such offer spaces and laws, and provides the two-price exact witness.
+
+`ResearchNotes.SevenMenuLaw` derives the common-reference densities from
+actual arbitrary row probability laws, proves row-law a.e. optimality
+transfers to positive-density offers, and simultaneously modifies the
+densities on a null set without removing any deviation from the menu.
+`paper_rowlaw_uniform_payoffs` verifies Appendix A.3 in its limiting-menu
+form for the seven-cell game, and `fixed_prior_rowlaw_implementation`
+composes it with the original prior-preserving signal rule and exact
+equilibrium existence. Seller and buyer payoff definitions are verified
+as the sum of integrals against the actual row laws.
+
+`ResearchNotes.ContinuousObedience` proves the a.e. sign of an integrable
+measurable function from continuous nonnegative tests on a compact metric
+space, via compact inner regularity and dominated convergence. The
+weak-limit weighted tests and finite-column buyer obedience of Supplement
+S1.2 pass to arbitrary row probability laws under weak convergence and
+vanishing test errors. The construction of the convergent price-response
+graphs and row laws from small-error equilibria, their support and seller
+optimality, and the high-quote clipping and final uniform tolerance
+argument are still needed. We have **not yet proved** full Theorem 1(a),
+including its model-specific observation-law and free-matching steps.
 
 This project does not formalize numerical experiments or numerical examples.
 
