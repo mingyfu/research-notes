@@ -108,3 +108,6 @@ import ResearchNotes.SecureFrontier
 import ResearchNotes.SevenMenuBounds
 import ResearchNotes.SevenMenuLaw
 import ResearchNotes.ContinuousObedience
+import ResearchNotes.SevenCompactLimit
+import ResearchNotes.SevenPriceCopies
+import ResearchNotes.SevenUnboundedPrices

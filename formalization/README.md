@@ -333,11 +333,38 @@ measurable function from continuous nonnegative tests on a compact metric
 space, via compact inner regularity and dominated convergence. The
 weak-limit weighted tests and finite-column buyer obedience of Supplement
 S1.2 pass to arbitrary row probability laws under weak convergence and
-vanishing test errors. The construction of the convergent price-response
-graphs and row laws from small-error equilibria, their support and seller
-optimality, and the high-quote clipping and final uniform tolerance
-argument are still needed. We have **not yet proved** full Theorem 1(a),
-including its model-specific observation-law and free-matching steps.
+vanishing test errors.
+
+**31 December evening: positive-tolerance implementation for the
+nondegenerate fixed-prior triangle.** `ResearchNotes.SevenCompactLimit`
+proves simultaneous subsequential compactness of the closed response
+graphs and three arbitrary row laws, preservation of full price
+projection, a.e. limit support, and exact seller maximization over the
+limit menu. It constructs an actual `RowLawMenu` with the limit payoffs
+and establishes the positive tolerance in S1.3. Distinct copies of
+identical prices remain distinct throughout.
+`ResearchNotes.SevenPriceCopies` closes the actual measurable response
+graph and pushes forward the row laws, preserving the clipped payoffs.
+`ResearchNotes.SevenUnboundedPrices` defines the compact copy space
+and the full-price measurable E1--E4 profile (E2 uses joint row-payoff
+units; E3 is the unnormalized Radon--Nikodym Bayes identity). It proves
+clipping at v+1 changes each total payoff by at most (v+1)δ, verifies
+the buyer tests and seller regret from the original profiles, and
+derives a positive tolerance for **every** original row probability
+law on the nonnegative real quote domain, including unbounded quotes.
+`fixed_prior_raw_implementation` combines the prior-preserving signal,
+the separately verified exact finite-support witness with unrestricted
+real deviations, and uniform positive-tolerance guarantees.
+`fixed_prior_triangle_approx` extends the guarantee to boundary targets
+of the nondegenerate fixed-prior triangle, given positive lower-tail
+probability for every price strictly above the minimum and below the mean.
+This is the substantive fixed-prior part of Theorem 1(a), including
+S1.2--S1.3 for the seven-cell finite-observation game. The formal exact
+witness is still stated in the finite-support `Game.Exact` representation;
+its measurable-law representation, the final hidden independent mixture
+for free matching and the degenerate triangle assembly remain separate
+from this result. No claim about the general infinite-observation limit
+or the remaining private-information cases is made.
 
 This project does not formalize numerical experiments or numerical examples.
 
