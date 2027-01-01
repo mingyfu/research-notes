@@ -24,7 +24,7 @@ comparative-statics propositions have not all been separately formalized.
 The new exact approximate-menu value and sharp loss bound in S5.1--S5.2
 are new targets; the old exact-optimizer theorem does not prove them.
 Distributive Power's PDF is unchanged. Both public PDF blobs were rechecked
-at main revision `35ef3ed7933a420858eee5928be64761dfc6c498` on 31 December 2026;
+at main revision `35ef3ed7933a420858eee5928be64761dfc6c498` on 1 January 2027;
 although main advanced, neither manuscript blob changed.
 
 The project pins Lean and Mathlib to v4.28.1. From this directory:
@@ -244,8 +244,8 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
 | Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is proved in `conditional_finite_task_regrouping`; exact hidden-shift population assignment and variable-workload slot aggregation are also proved as separate modules. Their connection to the complete sorting policy remains. |
 | Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Theorem 1(i)–(iii) and equation (8) verified for exact characteristic-population policies, including arbitrary measurable SP maximizers, an attaining policy, and the guaranteed-value supremum. The individual-copy matching bridge is verified modulo null sets (see final status below). |
-| Distributive Power | Theorem 1(a)–(d), matching and messages | For (a), the complete efficient triangle is verified for actual silent and seven-cell policies: prior-preserving signal rules, exact measurable-law PBE witness, positive tolerance over arbitrary nonnegative quote laws, hidden independent matching perturbation, degenerate case, and both inclusion proofs. A general conditional-expectation exact outer bound is also verified; the remaining full-model bridge is identification of arbitrary-message joint state/price laws with those conditional expectations. Parts (b)–(d) remain open: private-information fixed-matching constructions, full-model public-tag properties and the remaining observation-law bridge. |
-| Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
+| Distributive Power | Theorem 1(a)–(d), matching and messages | For (a), the complete efficient triangle is verified for actual silent and seven-cell policies: prior-preserving signal rules, exact measurable-law PBE witness, positive tolerance over arbitrary nonnegative quote laws, hidden independent matching perturbation, degenerate case, and both inclusion proofs. The actual seller-quote kernel preserves the cell mean conditional on both observations and the quote; interim E2 row pricing gives the joint conditional-expectation E2 inequalities. The general row-product exact outer bound is verified with actual-state posterior E3. The remaining full-model glue is the identification of these two joint-law representations and arbitrary policy observation laws. Parts (b)–(d) remain open: private-information constructions and full-model public-tag properties. |
+| Distributive Power | Theorem 2(a)–(d), messages alone | Part (a): the complete fixed-matching triangle is verified for actual silent and seven-cell policies, including the positive-density case, exact existence and a positive tolerance over arbitrary nonnegative quote laws. Part (b)–(d) implementations remain open. Appendix D.2 finite equal-revenue segmentation is verified including feasible label probabilities and exact revenue additivity; parametric measurability and private-information market construction remain. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
 | Distributive Power | Theorem 3(b), matching alone with only sellers informed | Checked for public PDF `0a85b6b`: row-wise Markov price kernels, E1–E4 (posterior-mean interval), payoffs from realized values, exact pooling witnesses and robustness of full extraction. |
 | Distributive Power | Theorem 3(c), matching alone with only buyers informed | Proved for public PDF `0a85b6b` in `SilentBuyerPricing.theorem3c_silent_matching`: E1–E4, actual payoffs, monopoly attainment and pure witnesses, arbitrary quote-law robustness, and Definition 6 closure/vanishing payoff spread. |
@@ -412,6 +412,58 @@ kernels to those conditional-expectation hypotheses; the exact witness
 and all approximate equilibria of the specific signal construction no
 longer rely on a finite-support encoding. The general private-information
 implementations in Theorems 1(b)–(d), 2 and 3(d) are separate. CP is unchanged.
+
+
+**1 January evening: fixed-matching triangle, price-kernel bridges, and
+finite segmentation.** Main and both public PDF blobs were rechecked and
+are unchanged.
+- `QuoteKernelBridge`: `quote_preserves_condExp` proves the conditional
+  mean identity on an actual composition-product probability law by
+  Fubini, bounded observation/quote tests and uniqueness of conditional
+  expectation. `seller_quote_bayes` specializes to both observations with
+  a price kernel depending only on the seller and identifies the E3
+  cell-mean posterior with actual-value Bayes updating. No disintegration
+  of the latent state with respect to the realized quote or finite-support
+  assumption is needed. `condExp_first_compProd` identifies the row
+  integral as the conditional expectation on a composition product;
+  `seller_payment_fubini`, `seller_payment_condExp`,
+  `seller_deviation_condExp` and `seller_e2_condExp` connect row pricing
+  and every deterministic deviation to interim E2 in the actual
+  independent seller-row product law. `uninformed_product_outer` derives
+  the exact outer triangle with row E2 and actual-value E3, deriving
+  integrability of realized payments from obedience (not a price moment).
+  The arbitrary full policy-law assembly must still identify the two
+  product-law representations with the appropriate observation maps.
+- `SevenFixedMatching`: at an unchanged matching with an essential
+  lower value endpoint, all triangle targets including boundaries are
+  robustly implemented by the actual signal rules, with exact equilibrium
+  existence and one positive tolerance covering every approximate profile.
+  `theorem2a_constructed_region` proves both inclusions for those policies,
+  and `theorem2a_positive_density` supplies the paper's positive-density
+  case (a positive lower density relative to the full-support product
+  law suffices). `SevenOuter` now retains the actual matching in its
+  exact outer bound. Theorem 2(a)'s constructive part no longer requires
+  any matching perturbation.
+- `EqualRevenueSplit`: Appendix D.2's finite equal-revenue segmentation
+  on positive support is proved by constructing the unit-revenue vector,
+  peeling the maximal feasible multiple, and recursing on the strictly
+  smaller residual support. `finite_equalRevenue_split_exists` proves
+  actual optimal-price attainment over **all** nonnegative real prices,
+  exact reconstruction, additivity of monopoly revenue, and at most as
+  many markets as support points. `ERSegment.normalized_tail` proves
+  equation (17), `equalRevenue_label_weights` verifies the normalized
+  mass-split label probabilities, and `discreteRevenue_remove_zero`
+  verifies the separate zero-value case. The dependence of a selected
+  segmentation on an arbitrary probability vector is not yet proved
+  measurable; Appendix D's private-information auxiliary-row and residual
+  market constructions remain to be completed.
+
+Distributive Power Theorem 3(a)--(c) remains verified. For Theorems 1(a)
+and 2(a), both explicit policy-class regions and actual-law outer
+inequalities are verified, with the general observation-law assembly
+as described above. Theorems 1(b)--(d), 2(b)--(d), and 3(d) remain open.
+Countervailing Power is unchanged. No original PDF, numerical experiment
+or example was modified.
 
 This project does not formalize numerical experiments or numerical examples.
 

@@ -99,21 +99,28 @@ variable {Q V : Type*} [MetricSpace Q] [MetricSpace V] [CompactSpace Q] [Compact
 variable (G : ProbabilityMeasure Q) (F : ProbabilityMeasure V)
 variable [Measure.IsOpenPosMeasure (G : Measure Q)] [Measure.IsOpenPosMeasure (F : Measure V)]
 
-/-- Exact payoff bounds for both concrete policy classes, using the signal
-rule's actual prior-preserving moments. -/
-theorem constructed_exact_outer (Z : C(Q × V,ℝ)) {k H : ℝ}
+/-- The matching selected by the policy, regardless of its messages. -/
+def ConstructedPolicy.matching {Z : C(Q × V,ℝ)} (I : ConstructedPolicy G F Z) :
+    Matching (G : Measure Q) (F : Measure V) :=
+  match I with
+  | .silent π => π
+  | .seven π _ _ _ _ _ _ => π
+
+/-- Exact payoff bounds at the actual matching of both policy classes,
+using the signal rule's actual prior-preserving moments. -/
+theorem constructed_exact_outer_at_matching (Z : C(Q × V,ℝ)) {k H : ℝ}
     (hk : 0 ≤ k) (hZ : ∀ x, Z x ∈ Icc k H)
     (I : ConstructedPolicy G F Z) {v : Payoff}
     (hv : v ∈ ConstructedPolicy.payoffSet G F I 0) :
-    ∃ π : Matching (G : Measure Q) (F : Measure V), v ∈ surplusTriangle (welfare Z π) k := by
+    v ∈ surplusTriangle (welfare Z (ConstructedPolicy.matching G F I)) k := by
   have hZ' (x : Q × V) : Z x ∈ Icc (0:ℝ) H := ⟨hk.trans (hZ x).1,(hZ x).2⟩
   cases I with
   | silent π =>
     change v ∈ payoffs (welfare Z π) 0 at hv
     rw [payoffs_zero _ (welfare_mem_Icc Z.continuous.measurable hZ' π).1] at hv
     obtain rfl := mem_singleton_iff.mp hv
-    refine ⟨π,le_rfl,?_,by simp⟩
-    simpa [welfare] using integral_mono (integrable_const (μ:=π.val) k)
+    refine ⟨le_rfl,?_,by simp [ConstructedPolicy.matching]⟩
+    simpa [welfare,ConstructedPolicy.matching] using integral_mono (integrable_const (μ:=π.val) k)
       ((integrable_const (μ:=π.val) H).mono' Z.continuous.measurable.aestronglyMeasurable
         (ae_of_all _ fun x => by simpa [Real.norm_eq_abs,abs_of_nonneg (hZ' x).1] using (hZ' x).2))
       (fun x => (hZ x).1)
@@ -148,8 +155,15 @@ theorem constructed_exact_outer (Z : C(Q × V,ℝ)) {k H : ℝ}
       rw [integral_const_mul,(hmom (0,0)).1,(hmom (0,0)).2] at hh
       simp [SevenParameters.game,sevenGame,sevenMass,cellMean] at hh
       exact (le_of_mul_le_mul_right (by simpa [mul_comm] using hh) K.ha)
-    refine ⟨π,A.exact_buyer_nonneg,hkp.trans (A.exact_seller_floor hmass),?_⟩
+    refine ⟨A.exact_buyer_nonneg,hkp.trans (A.exact_seller_floor hmass),?_⟩
     exact A.exact_total_welfare.trans_eq hmean
+
+theorem constructed_exact_outer (Z : C(Q × V,ℝ)) {k H : ℝ}
+    (hk : 0 ≤ k) (hZ : ∀ x, Z x ∈ Icc k H)
+    (I : ConstructedPolicy G F Z) {v : Payoff}
+    (hv : v ∈ ConstructedPolicy.payoffSet G F I 0) :
+    ∃ π : Matching (G : Measure Q) (F : Measure V), v ∈ surplusTriangle (welfare Z π) k :=
+  ⟨_,constructed_exact_outer_at_matching G F Z hk hZ I hv⟩
 
 /-- Theorem 1(a): the complete efficient triangle is already obtained by
 the explicit silent and seven-cell policies. Every equilibrium within

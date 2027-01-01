@@ -115,3 +115,6 @@ import ResearchNotes.SevenExactLaw
 import ResearchNotes.SevenFreeMatching
 import ResearchNotes.UninformedOuter
 import ResearchNotes.SevenOuter
+import ResearchNotes.EqualRevenueSplit
+import ResearchNotes.QuoteKernelBridge
+import ResearchNotes.SevenFixedMatching
