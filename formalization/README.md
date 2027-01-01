@@ -244,7 +244,7 @@ rather than claiming equality of the equilibrium strategy spaces.
 | Countervailing Power | Lemma 1(ii), nonnegative single service; Eq. (13) | Proved for bounded nonnegative prior laws: exact truncated-mean/convex-order equivalence; least floor attained by its capped posterior law and an actual signal for positive mean; lower bound against every contracted law; zero-mean case; IC/IR support-menu bound and full acceptance at the floor. See `StopLossOrder`, `FloorSignal`. |
 | Countervailing Power | Lemma A.3, regrouping | Fixed-cell iff proved in `finite_task_regrouping_iff` for arbitrary finite slots on a common standard Borel task space: preserves whole task marginals and simultaneous posterior means given a common signal. No fixed exogenous joint bundle law. Jointly measurable tagged finite-slot coupling is proved in `conditional_finite_task_regrouping`; exact hidden-shift population assignment and variable-workload slot aggregation are also proved as separate modules. Their connection to the complete sorting policy remains. |
 | Countervailing Power | Theorem 1(i)–(iii), value of the firm's problem | Theorem 1(i)–(iii) and equation (8) verified for exact characteristic-population policies, including arbitrary measurable SP maximizers, an attaining policy, and the guaranteed-value supremum. The individual-copy matching bridge is verified modulo null sets (see final status below). |
-| Distributive Power | Theorem 1(a)–(d), matching and messages | The geometric assembly from the relevant conditional regions is checked in `ResearchNotes.DistributiveRegions`. The seven-cell signal construction for (a) now has an exact two-quote equilibrium and uniform approximation of every interior payoff target over all reduced exact finite-support equilibria. The Appendix A.3 bounds now also apply to every limiting menu with arbitrary row probability laws and multiple responses at the same price. The finite-column weak-limit buyer-obedience step of S1.2 is verified under continuous tests with vanishing errors. Constructing such menus from approximate equilibria (including graph limits, high-quote clipping and seller optimality), small-error robustness and the full observation-law bridge remain. Other outstanding parts include fixed-matching implementation or approximation in the private-information cases, full PBE lower bounds, and verifying the model-specific frontier and full-model public-tag hypotheses. Not yet a proof of Theorem 1. |
+| Distributive Power | Theorem 1(a)–(d), matching and messages | For (a), the complete efficient triangle is verified for actual silent and seven-cell policies: prior-preserving signal rules, exact measurable-law PBE witness, positive tolerance over arbitrary nonnegative quote laws, hidden independent matching perturbation, degenerate case, and both inclusion proofs. A general conditional-expectation exact outer bound is also verified; the remaining full-model bridge is identification of arbitrary-message joint state/price laws with those conditional expectations. Parts (b)–(d) remain open: private-information fixed-matching constructions, full-model public-tag properties and the remaining observation-law bridge. |
 | Distributive Power | Theorem 2(a)–(d), messages alone | Not yet formalized. Secure-profit primitives are shared with Theorem 1. Exact implementation at the fixed positive-density matching, including the buyer-informed region and ties, remains. |
 | Distributive Power | Theorem 3(a), matching alone with neither side informed | Proved in `SilentUninformed.theorem3a_silent_matching` (module `ResearchNotes.SilentMatchingCompact`), including exact existence, all-equilibrium square-root robustness, and both attained welfare endpoints. |
 | Distributive Power | Theorem 3(b), matching alone with only sellers informed | Checked for public PDF `0a85b6b`: row-wise Markov price kernels, E1–E4 (posterior-mean interval), payoffs from realized values, exact pooling witnesses and robustness of full extraction. |
@@ -365,6 +365,53 @@ its measurable-law representation, the final hidden independent mixture
 for free matching and the degenerate triangle assembly remain separate
 from this result. No claim about the general infinite-observation limit
 or the remaining private-information cases is made.
+
+**1 January morning: complete uninformed constructive region.**
+The public PDFs are unchanged (main `35ef3ed7933a420858eee5928be64761dfc6c498`,
+CP blob `b7ca8a8f95dc61a4aeb5835d109a84d73ce96136`,
+DP blob `da4b8ba064f79612d01bf6daae959c3c4bf23e85`).
+- `SevenParameters.exact_raw_witness` (module `SevenExactLaw`)
+  packages the exact two-quote finite witness as actual row probability
+  laws on the nonnegative real price domain. Off-support beliefs are
+  the compatible lower means, with minimal exactly obedient acceptance;
+  each deviation is no more profitable than in the finite witness.
+  Bayes holds for the true Radon–Nikodym densities, by testing the
+  singleton atom and multiplying by its common mass, including
+  zero joint mass. The error weakening lemma retains all laws and payoffs.
+- `SevenFreeMatching` verifies that hidden positive independent mixing
+  preserves the marginals and supplies all needed positive lower tails
+  (continuous value and full-support marginals). The smaller welfare
+  ceiling can approximate any original target. It constructs the actual
+  joint signal rule and fixes the matching and policy before the
+  tolerance, for every error from zero through that tolerance.
+  The degenerate triangle is covered by the one-message silent game with
+  exact existence and arbitrary-price robustness.
+  `SilentUninformed.theorem1a_inner` combines this with the attained
+  efficient matching.
+- `SevenOuter` derives exact buyer participation, seller floor and joint
+  welfare for arbitrary row probability laws in the actual signal game;
+  prior moment preservation yields the actual matching welfare and its
+  global minimum bound. `SilentUninformed.theorem1a_constructed_region`
+  proves equality of the efficient triangle and the robustly implemented
+  region of concrete silent and seven-cell policies (both inclusions,
+  without imposing equilibrium selection).
+- `uninformed_exact_outer` (module `UninformedOuter`) proves the exact outer
+  inequality for arbitrary observations on an actual joint probability
+  space from E1–E4 in conditional-expectation form. The E3 buyer-payoff
+  identity follows by pull-out; the price-independent conditional
+  cell-mean property gives the tower-property bridge from E3.
+  `robust_outer_of_exact` then uses existence at zero tolerance to
+  establish the outer inclusion, so no approximate-equilibrium
+  compactness assumption is needed for that direction.
+
+This verifies the complete constructive triangle in Theorem 1(a), and
+the unrestricted-observation outer inequality in conditional-expectation
+form. The remaining distinction from the fully general policy model is
+the joint-law factorization relating arbitrary measurable message/quote
+kernels to those conditional-expectation hypotheses; the exact witness
+and all approximate equilibria of the specific signal construction no
+longer rely on a finite-support encoding. The general private-information
+implementations in Theorems 1(b)–(d), 2 and 3(d) are separate. CP is unchanged.
 
 This project does not formalize numerical experiments or numerical examples.
 

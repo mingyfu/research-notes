@@ -111,3 +111,7 @@ import ResearchNotes.ContinuousObedience
 import ResearchNotes.SevenCompactLimit
 import ResearchNotes.SevenPriceCopies
 import ResearchNotes.SevenUnboundedPrices
+import ResearchNotes.SevenExactLaw
+import ResearchNotes.SevenFreeMatching
+import ResearchNotes.UninformedOuter
+import ResearchNotes.SevenOuter
