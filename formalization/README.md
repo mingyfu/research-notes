@@ -465,6 +465,59 @@ as described above. Theorems 1(b)--(d), 2(b)--(d), and 3(d) remain open.
 Countervailing Power is unchanged. No original PDF, numerical experiment
 or example was modified.
 
+
+**2 January morning: private-information residual markets and the
+high-extraction vertex.** Main remains `35ef3ed7933a420858eee5928be64761dfc6c498`;
+CP PDF `b7ca8a8f95dc61a4aeb5835d109a84d73ce96136`, DP PDF
+`da4b8ba064f79612d01bf6daae959c3c4bf23e85`, both unchanged.
+- `ResidualMarket`: the proof of Lemma S5.2 is developed for the
+  continuous compact type model with pointwise bounded positive
+  residual density. `posterior_lower` proves the density-independent
+  lower mean; `lowerMean_continuous` and `lowerMean_strict` establish
+  continuity and the positive gap almost everywhere. `residual_labels_exist`
+  obtains a finite measurable label rule by compact inner regularity and
+  finite open covers, with one positive-mass good core absorbing the
+  exceptional tails. `pooled_row_optimal`, `uniform_label_pooling`,
+  and `residual_market_uniform` construct the same posted prices for
+  every residual density within the bounds; buyers reoptimize against
+  the density-specific posterior. `decision_obedient` proves exact buyer
+  obedience including at ties. `posterior_bayes_test` and `row_revenue_test`
+  prove the actual joint-density conditional moment and row revenue
+  identities against arbitrary measurable taste/quality events;
+  `lower_endpoint_supported` verifies support arbitrarily near the
+  minimum for every positive-density conditional quality law.
+  The normalized seller comparison on each non-null row is unchanged
+  by dividing both revenues by the same row mass.
+- `RectangularCarving`: `density_carve`, `carved_matching`, and
+  `carved_probability` implement the public main/residual split of
+  Lemma S5.1 as actual submeasures and a joint probability law,
+  retaining the original matching exactly. `retained_grid` constructs
+  finite measurable quality/taste partitions by compactness and
+  uniform continuity, retaining a constant density on each rectangle
+  and leaving residual density at least `σ*c`. No boundary trim is
+  needed for the high-extraction vertex alone. `retained_rectangle_product`
+  proves the actual restricted retained measure is a scalar multiple of
+  a product of restricted marginals. `independent_cell_pool` obtains
+  exact pooled monopoly prices on normalized product cells. The
+  residual mass and lost value are quantitatively bounded, and
+  `high_vertex_design_arbitrary_accuracy` proves the existence of an
+  actual fixed-matching finite-cell design with arbitrarily small
+  expected gap between value and the publicly known label floor.
+  `labelled_high_extraction` proves the all-profile quantitative
+  full-extraction estimate, with arbitrary quote distributions,
+  given E1/E3 and the integrated E2 deviation at the public-label
+  undercut. Its error is at most the expected floor gap plus
+  `(H+1)*η+δ` for buyer surplus and an additional `δ` for seller profit
+  when `δ ≤ η²`.
+  These are the actual carving/residual and high-extraction components
+  of D.1/S5.2. The single full-game implementation theorem combining
+  the public rectangular labels, exact product-cell and residual
+  witnesses, and the E1--E4 observation-law bridge remains to be
+  assembled; the other two informed-buyer vertices (D.3--D.5),
+  seller-informed S2, and general obedient-law construction (S5.2
+  Proposition 7) are still open. No new full main region is claimed.
+  CP is unchanged. Original PDFs and numerical experiments are untouched.
+
 This project does not formalize numerical experiments or numerical examples.
 
 ### Bounded-interval scalar signals (Lemma A.1)

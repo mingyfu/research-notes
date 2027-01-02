@@ -118,3 +118,6 @@ import ResearchNotes.SevenOuter
 import ResearchNotes.EqualRevenueSplit
 import ResearchNotes.QuoteKernelBridge
 import ResearchNotes.SevenFixedMatching
+
+import ResearchNotes.ResidualMarket
+import ResearchNotes.RectangularCarving
