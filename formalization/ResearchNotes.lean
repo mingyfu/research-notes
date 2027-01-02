@@ -121,3 +121,5 @@ import ResearchNotes.SevenFixedMatching
 
 import ResearchNotes.ResidualMarket
 import ResearchNotes.RectangularCarving
+
+import ResearchNotes.HighExtraction

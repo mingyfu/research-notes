@@ -518,6 +518,56 @@ CP PDF `b7ca8a8f95dc61a4aeb5835d109a84d73ce96136`, DP PDF
   Proposition 7) are still open. No new full main region is claimed.
   CP is unchanged. Original PDFs and numerical experiments are untouched.
 
+**2 January evening: D.1 high-extraction vertex assembled.** The public
+PDFs on main at `35ef3ed7933a420858eee5928be64761dfc6c498` remain unchanged
+(CP `b7ca8a8f95dc61a4aeb5835d109a84d73ce96136`, DP
+`da4b8ba064f79612d01bf6daae959c3c4bf23e85`).
+
+- `HighExtraction`: `retained_law` and `residual_law` identify each
+  actual public-label cell law on the carved state, not merely its mass.
+  `product_cell`, `finite_product_cell`, and `residual_cell` construct
+  exact pooled witnesses on finite unnormalized submeasures, including
+  null cells. The witnesses are jointly measurable in quote and taste.
+  They verify buyer obedience, seller optimality against every quality
+  event, Bayes against every taste event, and the support condition
+  against arbitrary measurable almost-sure lower and upper valuation
+  bounds. For residual off-path beliefs the quality minimum is attained
+  and remains in conditional support by the positive density and
+  full-support quality law. The exception set is common to all quotes.
+- `glue_pooled_bayes`, `glue_pooled_seller`, and
+  `glue_pooled_support` assemble the finite public labels. Since a
+  pooled quote is determined by the label, its observed value adds no
+  information to the buyer's on-path observation. The full buyer
+  observation test runs over every measurable taste/label/quote event;
+  the seller test runs over every measurable quality/label event at
+  every constant deviation. `exact_public_profile` combines these
+  conditions with jointly measurable strategies. `bayes_weighted`
+  obtains the acceptance-weighted Bayes moment via conditional
+  expectation uniqueness and pull-out. `exact_realization` makes that
+  profile an actual zero-tolerance realization of the same policy.
+- `labelled_deviation` partitions the actual law by the finite public
+  label, so the error of the label-dependent undercut is at most
+  `δ`, not the number of cells times `δ`.
+  `public_high_tolerance` and `PublicRealization.high_bound` allow
+  arbitrary joint state/quote laws with the correct state marginal,
+  bounded actual payoff but no bound on the first moment of prices.
+  `high_vertex_implementation` constructs a finite policy at the
+  original positive-density matching, gives a nonempty exact pooled
+  observation-test profile and a zero-tolerance realization, and
+  uniformly bounds all approximate realizations within `ε` of
+  `(0,W)` for one strictly positive tolerance. The required
+  E1--E4 moment and event inequalities are necessary conditions of a
+  PBE. The exact witness's seller optimality is represented in
+  event-test form; a separate universal equivalence to all pointwise
+  regular conditional versions is not claimed.
+
+This closes the D.1 high-extraction construction in the
+observation-test representation, with positive-tolerance robustness
+for the actual joint law. It does not prove the other two vertices
+(D.3--D.5), the seller-informed S2 construction, the general S5.2
+obedient-law result, or the entire main region. CP is unchanged.
+No manuscript, numerical experiment, or example was modified.
+
 This project does not formalize numerical experiments or numerical examples.
 
 ### Bounded-interval scalar signals (Lemma A.1)
